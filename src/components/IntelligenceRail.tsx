@@ -62,7 +62,15 @@ const IntelligenceRail = () => {
     const load = async () => {
       try {
         if (isLoggedIn && uid) {
-          const { data } = await axios.get(`${API_BASE}/intelligence/for-you/${uid}`);
+          const params = profile
+            ? {
+                occasions: (profile.occasions || []).join(","),
+                vibes: (profile.vibes || []).join(","),
+                colors: (profile.colors || []).join(","),
+                budget: profile.budget,
+              }
+            : undefined;
+          const { data } = await axios.get(`${API_BASE}/intelligence/for-you/${uid}`, { params });
           setPicks(data.products || []);
           return;
         }
@@ -86,7 +94,6 @@ const IntelligenceRail = () => {
   const saveQuiz = () => {
     saveStyleProfile({ occasions, vibes, colors, budget });
     onClose();
-    window.location.reload();
   };
 
   const ProductStrip = ({

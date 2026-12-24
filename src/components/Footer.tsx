@@ -31,8 +31,8 @@ const Footer = () => {
       });
     } else {
       toast({
-        title: "Subscribed successfully!",
-        description: "Our monthly clothes catalog will be sent to your email.",
+        title: "Saved on this device",
+        description: "Newsletter signup is local for now — no mail is sent yet.",
         status: "success",
         duration: 5000,
         isClosable: true,

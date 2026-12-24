@@ -30,7 +30,7 @@ import {
   Badge,
 } from "@chakra-ui/react";
 import { useParams, useNavigate } from "react-router-dom";
-import { FaRulerCombined, FaHeart } from "react-icons/fa";
+import { FaRulerCombined, FaHeart, FaArchive } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -200,6 +200,27 @@ const ProductDetailPage = () => {
     }
   };
 
+  const handleAddToCloset = async () => {
+    if (!user || !user.id || !product?.id) {
+      toast({ title: "Please log in to use your closet.", status: "error", duration: 2000, isClosable: true });
+      return;
+    }
+    const token = localStorage.getItem("token");
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    try {
+      const { data } = await axios.get(`${baseURL}/closets/${user.id}`, { headers });
+      let closetId = Array.isArray(data) && data[0] ? data[0]._id || data[0].id : null;
+      if (!closetId) {
+        const created = await axios.post(`${baseURL}/closets`, { userId: user.id, name: "My closet" }, { headers });
+        closetId = created.data._id || created.data.id;
+      }
+      await axios.post(`${baseURL}/closet-items/${closetId}/items`, { productId: product.id }, { headers });
+      toast({ title: "Added to closet", status: "success", duration: 2000, isClosable: true });
+    } catch {
+      toast({ title: "Could not add to closet", status: "error", duration: 2000, isClosable: true });
+    }
+  };
+
   const handleViewProduct = (slugOrId: string) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     navigate(`/products/${slugOrId}`);
@@ -272,6 +293,9 @@ const ProductDetailPage = () => {
             <Button onClick={onOpen} leftIcon={<FaRulerCombined />} variant="outline" colorScheme="green" size="sm">Size Chart</Button>
             <Button onClick={handleWishlistToggle} leftIcon={<FaHeart color={isWishlisted ? "red" : undefined} />} variant="outline" colorScheme={isWishlisted ? "red" : "green"} size="sm">
               {isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
+            </Button>
+            <Button onClick={handleAddToCloset} leftIcon={<FaArchive />} variant="outline" colorScheme="brand" size="sm">
+              Add to closet
             </Button>
           </HStack>
 

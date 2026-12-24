@@ -46,6 +46,7 @@ import {
   FaTimes,
   FaBalanceScale,
   FaMagic,
+  FaArchive,
 } from "react-icons/fa";
 import useProductQueryStore from "../store";
 import userStore from "./../userStore";
@@ -182,6 +183,12 @@ const NavBar: React.FC<NavBarProps> = ({ style }) => {
       to: "/outfit-builder",
       isActive: location.pathname.includes("/outfit-builder")
     },
+    {
+      label: "Closet",
+      icon: <FaArchive />,
+      to: "/closet",
+      isActive: location.pathname.includes("/closet")
+    },
     { 
       label: "New Arrivals", 
       icon: <FaClock />, 
@@ -189,9 +196,7 @@ const NavBar: React.FC<NavBarProps> = ({ style }) => {
       isActive: location.search.includes("sortOrder=-added"),
       onClick: () => {
         setSortOrder("-added");
-        if (window.location.pathname !== "/") {
-          window.location.href = "/";
-        }
+        navigate("/?sortOrder=-added");
       }
     },
     { 

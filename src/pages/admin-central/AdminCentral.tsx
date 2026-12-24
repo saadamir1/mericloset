@@ -537,7 +537,7 @@ const AdminCentral: React.FC = () => {
                                         <MenuItem 
                                           icon={<EditIcon />}
                                           as={Link}
-                                          to={`/Admin/edit-product/${product.id}`}
+                                          to={`/admin/edit-product/${product.id}`}
                                         >
                                           Edit Details
                                         </MenuItem>

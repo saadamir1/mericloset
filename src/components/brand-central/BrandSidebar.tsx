@@ -115,8 +115,8 @@ const BrandSidebar: React.FC = () => {
           <NavItem 
             icon={FiEdit} 
             label="Edit Product" 
-            to="/brand/edit-profile" 
-            isActive={isActive('/brand/edit-product')}
+            to="/brand/products" 
+            isActive={isActive('/brand/products')}
           />
         </VStack>
       </Box>

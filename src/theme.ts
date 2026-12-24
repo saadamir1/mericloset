@@ -61,6 +61,9 @@ const theme = extendTheme({
     Heading: {
       baseStyle: { letterSpacing: "-0.02em" },
     },
+    Tag: {
+      baseStyle: { borderRadius: "full" },
+    },
   },
 });
 

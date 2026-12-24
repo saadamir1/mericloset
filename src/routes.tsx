@@ -30,6 +30,8 @@ import FeedbackPage from "./pages/FeedBackPage";
 import ProductReviewPage from "./pages/ProductReviewPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import OutfitBuilderPage from "./pages/OutfitBuilderPage";
+import ClosetPage from "./pages/ClosetPage";
+import BrandAnalytics from "./pages/brand-central/BrandAnalytics";
 
 const router = createBrowserRouter([
   {
@@ -53,6 +55,7 @@ const router = createBrowserRouter([
       { path: "recommendations/:userId", element: <RecommendationsPage /> },
       { path: "recommendations", element: <RecommendationsPage /> },
       { path: "outfit-builder", element: <OutfitBuilderPage /> },
+      { path: "closet", element: <ClosetPage /> },
       { path: "compare", element: <ProductComparison /> },
       { path: "checkout", element: <Checkout /> },
       { path: "wishlist-checkout", element: <WishlistCheckout /> },
@@ -73,6 +76,7 @@ const router = createBrowserRouter([
           { path: "add-product", element: <AddProduct /> },
           { path: "edit-profile", element: <Profile /> },
           { path: "products", element: <BrandProductPage /> },
+          { path: "analytics", element: <BrandAnalytics /> },
         ],
       },
     ],
@@ -88,6 +92,7 @@ const router = createBrowserRouter([
           { index: true, element: <AdminCentral /> },
           { path: "add-product", element: <AddProduct /> },
           { path: "edit-profile", element: <Profile /> },
+          { path: "edit-product/:id", element: <AddProduct /> },
         ],
       },
     ],
