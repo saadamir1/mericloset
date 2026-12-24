@@ -7,3 +7,4 @@
 - `npm install` with cache `D:\MYAPPS\.npm-cache`
 - Vite on `http://127.0.0.1:5174` (5173 held by Innovo)
 - `.env.development.local` points API at `http://localhost:3001/api/v1`
+- About page restored to original brand wording. Public README no longer says later upgrade.

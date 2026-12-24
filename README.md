@@ -1,6 +1,6 @@
 # MeriCloset — Frontend
 
-MeriCloset is a multi-brand fashion shop with a personal “For You” feed, outfit builder, compare, wishlist, and closet. The original 2024 build was a BSc Computer Science final year project by **Ammar Bin Yasir**, **Saad Amir**, and **Talha Tanveer**. This repo is the React client. The later upgrade keeps that group credit and the original teal / Fraunces look, and finishes the recommendation surfaces that were only sketched in the FYP.
+MeriCloset is a multi-brand fashion shop with a personal “For You” feed, outfit builder, compare, wishlist, and closet. It is a BSc Computer Science final year project by **Ammar Bin Yasir**, **Saad Amir**, and **Talha Tanveer**. This repo is the React client.
 
 Backend: [mericloset-backend](https://github.com/saadamir1/mericloset-backend).
 
@@ -12,7 +12,7 @@ Backend: [mericloset-backend](https://github.com/saadamir1/mericloset-backend).
 - **Closet** — save catalog pieces you want to keep
 - Search, filters, compare, wishlist, Stripe + cash-on-delivery
 - Brand and admin portals
-- Light/dark mode, original 2024 visual language (teal, warm paper background, pill buttons)
+- Light/dark mode, teal brand, warm paper background, pill buttons
 
 ## Stack
 
@@ -61,7 +61,7 @@ Demo shopper (after backend seed): `nia@demo.mericloset.local` / `Demo123!`
 
 ## About this project
 
-University FYP by Ammar Bin Yasir, Saad Amir, and Talha Tanveer. Later portfolio upgrade finished the recommender, closet UI, and broken admin/brand links.
+University FYP by Ammar Bin Yasir, Saad Amir, and Talha Tanveer.
 
 - GitHub: [github.com/saadamir1](https://github.com/saadamir1)
 - LinkedIn: [in/saadamir](https://linkedin.com/in/saadamir)

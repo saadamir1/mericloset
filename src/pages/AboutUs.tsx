@@ -22,8 +22,10 @@ const AboutPage: React.FC = () => {
             About Our Brand
           </Text>
           <Text fontSize={{ base: "md", md: "lg" }} mt={4} color={descriptionColor} lineHeight={1.8}>
-            MeriCloset started as a university fashion project by Ammar Bin Yasir, Saad Amir, and Talha Tanveer.
-            The shop still keeps that 2024 feel, with a later upgrade to the recommendation engine, closet, and catalog tools.
+            At MeriCloset, we are passionate about bringing you the best in fashion.
+            Our journey started in 2020 when we began exploring the fashion industry
+            and quickly realized our passion for creating high-quality, stylish clothing.
+            We combine comfort, style, and durability to create pieces that you'll love to wear.
           </Text>
         </Box>
 
@@ -65,7 +67,7 @@ const AboutPage: React.FC = () => {
           <Text fontSize={{ base: "xl", md: "2xl" }} fontWeight="bold" color={headingColor}>
             Meet Our Founders
           </Text>
-          <HStack spacing={10} mt={6} justify="center">
+          <HStack spacing={10} mt={6} justify="center" flexWrap="wrap">
             {/* CEO */}
             <VStack spacing={4} align="center">
               <Image
