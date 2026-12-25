@@ -16,3 +16,4 @@
 14. 2026-12-25 — READMEs match the closet shop: notes, brand-store links, closet-item API, no shopper checkout.
 15. 2026-12-25 — READMEs name the AI help: Ask, For You, similar pieces, outfits, Milo. Still a closet, not a plain browse app.
 16. 2026-12-25 — READMEs name the recommendation module: For You ranker, style quiz, similar pieces, look, value picks.
+17. 2026-12-25 — README check: live Heroku API 404, write-review not review list, upload page not in admin nav.

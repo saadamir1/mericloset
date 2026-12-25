@@ -25,3 +25,4 @@
 - README pass 3: closet shop copy. No install. Shop still 5174.
 - README pass 4: AI-assisted closet wording. No install.
 - README pass 5: recommendation module wording. No install.
+- README pass 6: checked live Vercel + Heroku. Heroku `/health` and `/products` 404. No install.

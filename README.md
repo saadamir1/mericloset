@@ -4,7 +4,7 @@ MeriCloset is an AI-assisted closet across brands. A shopper can browse lawn, fe
 
 The theme is calm and wearable: teal brand colour, warm paper background, and a closet that helps you decide. This repo is the React client.
 
-[Live shop](https://mericloset.vercel.app) · [API](https://github.com/saadamir1/mericloset-backend)
+[Live shop UI](https://mericloset.vercel.app) · [API](https://github.com/saadamir1/mericloset-backend)
 
 ## Purpose
 
@@ -22,7 +22,7 @@ Everyday and occasion wear in one closet: lawn suits, festive kurtas, western st
 
 **Shop**
 - Home catalog with category, brand, sort, new arrivals, and add to closet
-- Product page with reviews, similar pieces, complete the look, cheaper value picks, and a brand-store link
+- Product page with a write-review form, similar pieces, complete the look, cheaper value picks, and a brand-store link
 - Compare looks, wishlist, and closet. No shopper checkout.
 
 **AI style help**
@@ -37,7 +37,7 @@ Everyday and occasion wear in one closet: lawn suits, festive kurtas, western st
 **Portals**
 - Shopper login, profile, closet, and wishlist
 - Brand portal: products, uploads, analytics
-- Admin portal: brands, users, catalog sheet upload
+- Admin portal: brands, users, and products. Catalog sheet upload lives at `/upload-products`.
 
 ## Stack
 
@@ -45,7 +45,7 @@ React 18 · TypeScript · Vite · Chakra UI · Zustand · TanStack Query · Reac
 
 ## Run locally
 
-Start the [backend](https://github.com/saadamir1/mericloset-backend) first, including the ML sidecar. Search and For You need that API.
+Start the [backend](https://github.com/saadamir1/mericloset-backend) first, including the ML sidecar. The catalog, closet, Ask, and For You all need that API.
 
 ```bash
 git clone https://github.com/saadamir1/mericloset.git
@@ -68,7 +68,7 @@ Open [http://localhost:5173](http://localhost:5173).
 
 Demo shopper after backend seed: `nia@demo.mericloset.local` / `Demo123!`
 
-The live shop UI is on Vercel. Run the API locally for Ask, For You, and the other recommendation jobs.
+The live shop UI is on Vercel. The hosted API it still points to is not answering, so run the API locally for the catalog, closet, Ask, and For You.
 
 ## Scripts
 
@@ -85,6 +85,7 @@ The live shop UI is on Vercel. Run the API locally for Ask, For You, and the oth
 - Search reads product text. Demo photos are colour cards, so there is no visual image search.
 - The catalog is a 24-item demo set. Brand links open the official store home, because demo pieces have no product-page URL.
 - Newsletter signup stays on this device.
+- Compare holds up to 3 pieces.
 
 ## About
 
