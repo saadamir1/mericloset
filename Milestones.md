@@ -18,3 +18,4 @@
 16. 2026-12-25 — READMEs name the recommendation module: For You ranker, style quiz, similar pieces, look, value picks.
 17. 2026-12-25 — README check: live Heroku API 404, write-review not review list, upload page not in admin nav.
 18. 2026-12-25 — Complete the look uses the new look list first. Old related-piece list is backup.
+19. 2026-12-25 — Closet and wishlist now use a wardrobe grid. Demo pictures are garment tiles, not title cards. Images load from the API on shop pages.

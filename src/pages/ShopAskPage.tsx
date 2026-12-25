@@ -8,7 +8,6 @@ import {
   GridItem,
   Heading,
   HStack,
-  Image,
   Input,
   LinkBox,
   LinkOverlay,
@@ -21,7 +20,8 @@ import {
 } from "@chakra-ui/react";
 import { Link as RouterLink, useSearchParams } from "react-router-dom";
 import axios from "axios";
-import { API_BASE, mediaUrl } from "../config";
+import { API_BASE } from "../config";
+import PieceImage from "../components/PieceImage";
 import { getStyleProfile } from "../intelligence/memory";
 
 type Product = {
@@ -161,7 +161,7 @@ const ShopAskPage = () => {
               bg={cardBg}
               _hover={{ shadow: "lg", borderColor: "teal.400" }}
             >
-              <Image src={mediaUrl(product.images?.[0])} alt={product.title} h="220px" w="100%" objectFit="cover" />
+              <PieceImage src={product.images?.[0]} alt={product.title || "Piece"} title={product.title} h="220px" objectFit="cover" />
               <Box p={4}>
                 <LinkOverlay as={RouterLink} to={`/products/${product.slug || product._id}`} fontWeight="semibold">
                   {product.title}

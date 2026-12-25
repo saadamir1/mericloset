@@ -5,7 +5,6 @@ import {
   Heading,
   Text,
   SimpleGrid,
-  Image,
   Select,
   HStack,
   VStack,
@@ -16,7 +15,8 @@ import {
 } from "@chakra-ui/react";
 import axios from "axios";
 import { Link as RouterLink } from "react-router-dom";
-import { API_BASE, mediaUrl } from "../config";
+import { API_BASE } from "../config";
+import PieceImage from "../components/PieceImage";
 import { getRecentViews, getStyleProfile } from "../intelligence/memory";
 
 const OutfitBuilderPage = () => {
@@ -108,11 +108,11 @@ const OutfitBuilderPage = () => {
           <SimpleGrid columns={{ base: 2, md: 3, lg: 5 }} spacing={4}>
             {(result.products || []).map((p: any) => (
               <Box key={p._id || p.id} bg={cardBg} borderRadius="xl" overflow="hidden" borderWidth="1px">
-                <Image
-                  src={mediaUrl(p.images?.[0])}
+                <PieceImage
+                  src={p.images?.[0]}
                   alt={p.title}
+                  title={p.title}
                   h="160px"
-                  w="100%"
                   objectFit="cover"
                 />
                 <Box p={3}>

@@ -5,7 +5,6 @@ import {
   CardBody,
   Text,
   Heading,
-  Image,
   useColorModeValue,
   IconButton,
   useToast,
@@ -20,6 +19,7 @@ import axios from "axios";
 import userStore from "../userStore";
 import useComparisonStore from "../comparisonStore";
 import { API_BASE, mediaUrl } from "../config";
+import PieceImage from "./PieceImage";
 
 interface Props {
   product: Product;
@@ -46,7 +46,6 @@ const ProductCard = ({ product }: Props) => {
   const heartColor = isWishlisted ? "red.400" : mutedHeart;
   const compareColor = isInComparison(product.id) ? "brand.500" : mutedCompare;
 
-  const img0 = mediaUrl(product.images?.[0] || "");
   const img1 = mediaUrl(product.images?.[1] || "");
 
   useEffect(() => {
@@ -192,18 +191,16 @@ const ProductCard = ({ product }: Props) => {
         </Tooltip>
       </HStack>
 
-      <Box overflow="hidden">
-        {(img0 || product.images?.length > 0) && (
-          <Image
-            src={hovered && img1 ? img1 : img0 || product.images[0]}
-            alt={product.title}
-            height="240px"
-            objectFit="cover"
-            width="100%"
-            transition="0.35s ease"
-            transform={hovered ? "scale(1.04)" : "scale(1)"}
-          />
-        )}
+      <Box overflow="hidden" h="240px">
+        <PieceImage
+          src={hovered && img1 ? product.images?.[1] : product.images?.[0]}
+          alt={product.title}
+          title={product.title}
+          category={product.category}
+          colors={product.colors}
+          h="240px"
+          objectFit="cover"
+        />
       </Box>
       <CardBody pt={4}>
         <Badge colorScheme="brand" mb={2} borderRadius="full" px={2}>

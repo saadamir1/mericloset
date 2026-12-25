@@ -41,6 +41,7 @@ import userStore from "../userStore";
 import axios from "axios";
 import ProductFeedbackSection from "../components/ProductFeedbackSection";
 import { API_BASE, mediaUrl } from "../config";
+import PieceImage from "../components/PieceImage";
 import { pushRecentView } from "../intelligence/memory";
 const baseURL = API_BASE;
 
@@ -353,7 +354,7 @@ const ProductDetailPage = () => {
               {recommendedProducts.map((rec) => (
                 <SwiperSlide key={rec._id}>
                   <Box border="1px solid" borderColor={borderColor} borderRadius="lg" p={3} bg={cardBg} h="340px" display="flex" flexDirection="column" justifyContent="space-between" alignItems="center" transition="transform 0.3s ease" _hover={{ transform: "scale(1.05)" }}>
-                    <Image src={mediaUrl(rec.images?.[0])} height="200px" width="100%" objectFit="contain" borderRadius="md" />
+                    <PieceImage src={rec.images?.[0]} alt={rec.title} title={rec.title} h="200px" objectFit="contain" borderRadius="md" />
                     <Text fontWeight="bold" noOfLines={2} textAlign="center">{rec.title}</Text>
                     <Text color="green.500" fontWeight="semibold">Rs. {rec.price}</Text>
                     <Button size="sm" colorScheme="green" mt={2} onClick={() => handleViewProduct(rec.slug ?? rec._id)}>View Product</Button>
@@ -387,7 +388,7 @@ const ProductDetailPage = () => {
                 cursor="pointer"
                 onClick={() => handleViewProduct(d.slug ?? d._id)}
               >
-                <Image src={mediaUrl(d.images?.[0])} h="140px" w="100%" objectFit="cover" borderRadius="md" mb={2} />
+                <PieceImage src={d.images?.[0]} alt={d.title} title={d.title} h="140px" objectFit="cover" borderRadius="md" />
                 <Text fontSize="sm" fontWeight="600" noOfLines={2}>{d.title}</Text>
                 <Text color="brand.500" fontWeight="bold">Rs. {d.price}</Text>
               </Box>
@@ -416,7 +417,7 @@ const ProductDetailPage = () => {
                 cursor="pointer"
                 onClick={() => handleViewProduct(d.slug ?? d._id)}
               >
-                <Image src={mediaUrl(d.images?.[0])} h="140px" w="100%" objectFit="cover" borderRadius="md" mb={2} />
+                <PieceImage src={d.images?.[0]} alt={d.title} title={d.title} h="140px" objectFit="cover" borderRadius="md" />
                 <Text fontSize="sm" fontWeight="600" noOfLines={2}>{d.title}</Text>
                 <Text color="brand.500" fontWeight="bold">Rs. {d.price}</Text>
               </Box>

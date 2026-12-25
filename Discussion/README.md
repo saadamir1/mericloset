@@ -18,3 +18,5 @@ Notes stay here. Do not delete earlier thoughts.
 - README pass 5: name the recommendation module. For You page, style quiz, similar pieces, complete the look, cheaper value picks.
 - README pass 6: live Vercel UI still points at a dead Heroku API. Product page writes a review; it does not list reviews. Admin sheet upload is a separate page.
 - Complete the look now uses the new look list first. Old related-piece list is backup only.
+- Closet looked like a favourite list. Modern closet apps (Whering, Acloset, Indyx) use an image-first wardrobe grid, quiet chips, and small actions. Keep that. Skip outfit canvas and social feed.
+- Demo seed pictures were colour cards with the title printed on them. Some admin/checkout images used a shop URL and did not load. Shared image helper + garment tiles.

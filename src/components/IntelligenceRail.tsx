@@ -3,7 +3,6 @@ import {
   Heading,
   Text,
   SimpleGrid,
-  Image,
   LinkBox,
   LinkOverlay,
   Button,
@@ -31,7 +30,8 @@ import {
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { FormEvent, useEffect, useState } from "react";
 import axios from "axios";
-import { API_BASE, mediaUrl } from "../config";
+import { API_BASE } from "../config";
+import PieceImage from "./PieceImage";
 import {
   getRecentViews,
   getStyleProfile,
@@ -126,7 +126,7 @@ const IntelligenceRail = () => {
         <SimpleGrid columns={{ base: 2, md: 4, lg: 5 }} spacing={4}>
           {items.slice(0, 5).map((p) => {
             const id = p.id || p._id;
-            const img = mediaUrl(p.image || p.images?.[0] || "");
+            const img = p.image || p.images?.[0] || "";
             return (
               <LinkBox
                 key={id}
@@ -136,7 +136,7 @@ const IntelligenceRail = () => {
                 borderWidth="1px"
                 _hover={{ shadow: "md" }}
               >
-                <Image src={img} alt={p.title} h="140px" w="100%" objectFit="cover" />
+                <PieceImage src={img} alt={p.title} title={p.title} h="140px" objectFit="cover" />
                 <Box p={3}>
                   <LinkOverlay as={RouterLink} to={`/products/${p.slug || id}`} fontSize="sm" fontWeight="600" noOfLines={2}>
                     {p.title}

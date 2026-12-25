@@ -2,13 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import {
   Alert,
   AlertIcon,
-  Badge,
   Box,
   Button,
   Flex,
   Heading,
   HStack,
-  Image,
   Input,
   InputGroup,
   InputLeftElement,
@@ -21,12 +19,14 @@ import {
   useToast,
 } from "@chakra-ui/react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
-import { FaSearch } from "react-icons/fa";
+import { FaBalanceScale, FaExternalLinkAlt, FaSearch, FaTrash } from "react-icons/fa";
+import { FiEye } from "react-icons/fi";
 import axios from "axios";
-import { API_BASE, mediaUrl } from "../config";
+import { API_BASE } from "../config";
 import useUserStore from "../userStore";
 import useComparisonStore from "../comparisonStore";
 import { brandStoreLabel, brandStoreUrl } from "../lib/brandStores";
+import SavedLookCard, { LookAction } from "../components/SavedLookCard";
 
 type ClosetProduct = {
   _id: string;
@@ -37,6 +37,7 @@ type ClosetProduct = {
   occasion?: string;
   colors?: string[];
   sizes?: string[];
+  category?: string;
 };
 
 type ClosetItem = {
@@ -55,13 +56,14 @@ const ClosetPage = () => {
   const [closetId, setClosetId] = useState<string | null>(null);
   const [items, setItems] = useState<ClosetItem[]>([]);
   const [brandFilter, setBrandFilter] = useState("All");
+  const [occasionFilter, setOccasionFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
   const [savingId, setSavingId] = useState<string | null>(null);
   const cardBg = useColorModeValue("white", "gray.800");
   const muted = useColorModeValue("gray.600", "gray.400");
-  const chipBg = useColorModeValue("brand.50", "whiteAlpha.100");
-  const borderColor = useColorModeValue("blackAlpha.100", "whiteAlpha.200");
+  const chipBg = useColorModeValue("white", "whiteAlpha.100");
+  const pageBg = useColorModeValue("transparent", "transparent");
 
   const auth = () => {
     const token = localStorage.getItem("token");
@@ -111,10 +113,18 @@ const ClosetPage = () => {
     return ["All", ...Array.from(new Set(names))];
   }, [items]);
 
+  const occasions = useMemo(() => {
+    const names = items
+      .map((item) => item.product?.occasion)
+      .filter((name): name is string => Boolean(name));
+    return ["All", ...Array.from(new Set(names))];
+  }, [items]);
+
   const visible = items.filter((item) => {
     const brandOk = brandFilter === "All" || item.product?.brand === brandFilter;
+    const occasionOk = occasionFilter === "All" || item.product?.occasion === occasionFilter;
     const q = query.trim().toLowerCase();
-    if (!q) return brandOk;
+    if (!q) return brandOk && occasionOk;
     const hay = [
       item.product?.title,
       item.product?.brand,
@@ -125,7 +135,7 @@ const ClosetPage = () => {
       .filter(Boolean)
       .join(" ")
       .toLowerCase();
-    return brandOk && hay.includes(q);
+    return brandOk && occasionOk && hay.includes(q);
   });
 
   const removeItem = async (itemId: string) => {
@@ -141,9 +151,11 @@ const ClosetPage = () => {
 
   const saveNote = async (itemId: string) => {
     if (!closetId) return;
+    const customNotes = (noteDrafts[itemId] || "").trim();
+    const current = items.find((item) => item._id === itemId)?.customNotes || "";
+    if (customNotes === current) return;
     setSavingId(itemId);
     try {
-      const customNotes = (noteDrafts[itemId] || "").trim();
       await axios.patch(
         `${API_BASE}/closet-items/${closetId}/items/${itemId}`,
         { customNotes },
@@ -188,26 +200,40 @@ const ClosetPage = () => {
   }
 
   return (
-    <Box px={{ base: 4, md: 8 }} py={8} maxW="1200px" mx="auto">
+    <Box px={{ base: 4, md: 8 }} py={{ base: 6, md: 8 }} maxW="1280px" mx="auto" bg={pageBg} overflowX="hidden">
       <Flex justify="space-between" align={{ base: "start", md: "end" }} gap={4} wrap="wrap" mb={6}>
         <Box>
+          <Text fontSize="xs" letterSpacing="0.16em" textTransform="uppercase" color="brand.600" mb={1}>
+            Wardrobe
+          </Text>
           <Heading size="lg" mb={2}>My closet</Heading>
           <Text color={muted} maxW="52ch">
-            Pieces you saved from many brands. Add a note, compare them here, then open the brand store when you are ready to buy.
+            Pieces you saved from many brands. Compare them here, then open the brand store when you are ready to buy.
           </Text>
         </Box>
         <HStack>
-          <Badge colorScheme="brand" borderRadius="full" px={3} py={1}>
+          <Text fontSize="sm" color={muted}>
             {items.length} {items.length === 1 ? "piece" : "pieces"}
-          </Badge>
+          </Text>
           <Button size="sm" variant="outline" onClick={compareVisible}>
             Compare these
           </Button>
         </HStack>
       </Flex>
 
-      <Flex gap={3} wrap="wrap" mb={5} align="center">
-        <InputGroup maxW="320px">
+      <Flex
+        gap={3}
+        wrap="wrap"
+        mb={4}
+        align="center"
+        bg={cardBg}
+        borderWidth="1px"
+        borderColor="blackAlpha.100"
+        borderRadius="xl"
+        px={3}
+        py={2}
+      >
+        <InputGroup maxW={{ base: "100%", md: "280px" }}>
           <InputLeftElement pointerEvents="none">
             <FaSearch color="gray" />
           </InputLeftElement>
@@ -215,9 +241,27 @@ const ClosetPage = () => {
             placeholder="Search title, brand, or note"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            bg={cardBg}
+            variant="unstyled"
+            pl={8}
           />
         </InputGroup>
+        {occasions.length > 1 && (
+          <Wrap spacing={2}>
+            {occasions.map((occasion) => (
+              <WrapItem key={occasion}>
+                <Button
+                  size="xs"
+                  borderRadius="full"
+                  variant={occasionFilter === occasion ? "solid" : "ghost"}
+                  colorScheme="brand"
+                  onClick={() => setOccasionFilter(occasion)}
+                >
+                  {occasion}
+                </Button>
+              </WrapItem>
+            ))}
+          </Wrap>
+        )}
       </Flex>
 
       {brands.length > 1 && (
@@ -240,9 +284,9 @@ const ClosetPage = () => {
       )}
 
       {loading && (
-        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={5}>
-          {[1, 2, 3].map((n) => (
-            <Skeleton key={n} height="360px" borderRadius="xl" />
+        <SimpleGrid columns={{ base: 2, md: 3, xl: 4 }} spacing={4}>
+          {[1, 2, 3, 4].map((n) => (
+            <Skeleton key={n} height="340px" borderRadius="2xl" />
           ))}
         </SimpleGrid>
       )}
@@ -261,81 +305,51 @@ const ClosetPage = () => {
       {!loading && items.length > 0 && visible.length === 0 && (
         <Alert status="info" borderRadius="xl">
           <AlertIcon />
-          No pieces match this brand or search.
+          No pieces match this brand, occasion, or search.
         </Alert>
       )}
 
       {!loading && visible.length > 0 && (
-        <SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} spacing={5}>
+        <SimpleGrid columns={{ base: 2, md: 3, xl: 4 }} spacing={4}>
           {visible.map((item) => {
             const product = item.product;
             const id = product?._id;
             const store = brandStoreUrl(product?.brand);
-            const sizes = (product?.sizes || []).slice(0, 4).join(" · ");
-            const colors = (product?.colors || []).slice(0, 3).join(" · ");
             return (
-              <Box
+              <SavedLookCard
                 key={item._id}
-                bg={cardBg}
-                borderWidth="1px"
-                borderColor={borderColor}
-                borderRadius="xl"
-                overflow="hidden"
-                transition="transform .2s, box-shadow .2s"
-                _hover={{ transform: "translateY(-3px)", boxShadow: "md" }}
-              >
-                <Image
-                  src={mediaUrl(product?.images?.[0])}
-                  alt={product?.title || "Closet item"}
-                  h="180px"
-                  w="100%"
-                  objectFit="cover"
-                />
-                <Box p={4}>
-                  <HStack justify="space-between" mb={2}>
-                    <Badge colorScheme="brand" borderRadius="full">{product?.brand || "Brand"}</Badge>
-                    {product?.occasion && <Text fontSize="xs" color={muted}>{product.occasion}</Text>}
-                  </HStack>
-                  <Text fontWeight="600" noOfLines={2}>{product?.title || "Saved piece"}</Text>
-                  {product?.price != null && <Text fontSize="sm" mt={1}>Rs. {product.price}</Text>}
-                  {(sizes || colors) && (
-                    <Text fontSize="xs" color={muted} mt={1} noOfLines={1}>
-                      {[colors, sizes].filter(Boolean).join("  ·  ")}
-                    </Text>
-                  )}
-                  <Input
-                    mt={3}
-                    size="sm"
-                    placeholder="Note, e.g. need 5 for Eid"
-                    value={noteDrafts[item._id] ?? ""}
-                    onChange={(e) => setNoteDrafts((prev) => ({ ...prev, [item._id]: e.target.value }))}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") saveNote(item._id);
-                    }}
-                  />
-                  <HStack mt={3} wrap="wrap">
-                    <Button size="sm" colorScheme="brand" onClick={() => saveNote(item._id)} isLoading={savingId === item._id}>
-                      Save note
-                    </Button>
-                    <Button as={RouterLink} to={id ? `/products/${id}` : "/"} size="sm" variant="outline">
-                      View
-                    </Button>
-                    <Button size="sm" variant="outline" onClick={() => compareItem(id)} isDisabled={!id || isInComparison(id || "")}>
-                      {id && isInComparison(id) ? "In compare" : "Compare"}
-                    </Button>
-                  </HStack>
-                  <HStack mt={2} wrap="wrap">
-                    {store ? (
-                      <Button as="a" href={store} target="_blank" rel="noreferrer" size="sm" variant="ghost">
-                        {brandStoreLabel(product?.brand)}
-                      </Button>
-                    ) : (
-                      <Text fontSize="xs" color={muted}>Brand store link not ready</Text>
+                to={id ? `/products/${id}` : undefined}
+                image={product?.images?.[0]}
+                title={product?.title || "Saved piece"}
+                brand={product?.brand}
+                price={product?.price}
+                occasion={product?.occasion}
+                colors={product?.colors}
+                note={item.customNotes}
+                noteValue={noteDrafts[item._id] ?? ""}
+                onNoteChange={(value) => setNoteDrafts((prev) => ({ ...prev, [item._id]: value }))}
+                onNoteSave={() => saveNote(item._id)}
+                noteSaving={savingId === item._id}
+                actions={
+                  <>
+                    <LookAction label="View" icon={<FiEye />} to={id ? `/products/${id}` : "/"} />
+                    <LookAction
+                      label={id && isInComparison(id) ? "In compare" : "Compare"}
+                      icon={<FaBalanceScale />}
+                      onClick={() => compareItem(id)}
+                      isDisabled={!id || isInComparison(id || "")}
+                    />
+                    {store && (
+                      <LookAction
+                        label={brandStoreLabel(product?.brand)}
+                        icon={<FaExternalLinkAlt />}
+                        href={store}
+                      />
                     )}
-                    <Button size="sm" variant="ghost" onClick={() => removeItem(item._id)}>Remove</Button>
-                  </HStack>
-                </Box>
-              </Box>
+                    <LookAction label="Remove" icon={<FaTrash />} onClick={() => removeItem(item._id)} />
+                  </>
+                }
+              />
             );
           })}
         </SimpleGrid>

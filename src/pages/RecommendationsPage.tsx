@@ -3,7 +3,6 @@ import {
   Box,
   Grid,
   GridItem,
-  Image,
   Text,
   Flex,
   Spinner,
@@ -18,7 +17,8 @@ import {
   useColorModeValue,
 } from "@chakra-ui/react";
 import { Link as RouterLink, useParams } from "react-router-dom";
-import { API_BASE, mediaUrl } from "../config";
+import { API_BASE } from "../config";
+import PieceImage from "../components/PieceImage";
 import useUserStore from "../userStore";
 import { getStyleProfile } from "../intelligence/memory";
 
@@ -100,7 +100,7 @@ const RecommendationsPage: React.FC = () => {
   }, [userId]);
 
   const label = (p: Product) => p.title || p.name || "Product";
-  const img = (p: Product) => mediaUrl(p.imageUrl || p.images?.[0] || "");
+  const img = (p: Product) => p.imageUrl || p.images?.[0] || "";
 
   return (
     <Box px={{ base: 4, md: 8 }} py={8} maxW="1400px" mx="auto">
@@ -135,11 +135,11 @@ const RecommendationsPage: React.FC = () => {
               _hover={{ shadow: "lg", borderColor: "teal.400" }}
               transition="all .2s"
             >
-              <Image
-                src={img(product) || undefined}
+              <PieceImage
+                src={img(product)}
                 alt={label(product)}
+                title={label(product)}
                 h="220px"
-                w="100%"
                 objectFit="cover"
               />
               <Box p={4}>

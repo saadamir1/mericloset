@@ -7,7 +7,6 @@ import {
   GridItem,
   Heading,
   IconButton,
-  Image,
   Table,
   Tbody,
   Td,
@@ -31,7 +30,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { FaTrash, FaSearch } from "react-icons/fa";
 import useComparedProducts from "../hooks/useComparedProducts";
 import { brandStoreLabel, brandStoreUrl } from "../lib/brandStores";
-import { mediaUrl } from "../config";
+import PieceImage from "../components/PieceImage";
 import userStore from "../userStore";
 import axios from "axios";
 const baseURL = import.meta.env.VITE_API_BASE_URL;
@@ -319,16 +318,15 @@ const formatSizesArray = (sizes: any) =>
                 overflow="hidden"
                 borderRadius="md"
               >
-                <Image
-                  src={mediaUrl(product.images?.[0])}
-                  alt={product.title}
-                  maxHeight="200px"
-                  objectFit="contain"
-                  cursor="pointer"
-                  onClick={() => handleViewProduct(product.id)}
-                  transition="transform 0.3s"
-                  _hover={{ transform: "scale(1.05)" }}
-                />
+                <Box cursor="pointer" onClick={() => handleViewProduct(product.id)} w="100%" h="200px">
+                  <PieceImage
+                    src={product.images?.[0]}
+                    alt={product.title}
+                    title={product.title}
+                    h="200px"
+                    objectFit="contain"
+                  />
+                </Box>
               </Flex>
               
               {/* Fixed height for title section */}

@@ -27,3 +27,4 @@
 - README pass 5: recommendation module wording. No install.
 - README pass 6: checked live Vercel + Heroku. Heroku `/health` and `/products` 404. No install.
 - Complete the look switched to `/intelligence/complete-the-look` first. Compared Ivory chikankari old vs new lists. No install.
+- Closet/wishlist wardrobe UI. Rewrote `uploads/seed/*.svg` with `node scripts/rewriteSeedArt.js` (no Mongo write). Shop 5174, API 3001. No commit.

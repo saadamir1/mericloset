@@ -19,7 +19,7 @@ import visaIcon from "../assets/visa.jpg";
 import masterIcon from "../assets/mastercard.png";
 import unknownIcon from "../assets/unknown.png";
 import userStore from "../userStore"; // ✅ added
-import { API_ORIGIN } from "../config";
+import { API_ORIGIN, mediaUrl } from "../config";
 
 interface ProductItem {
   product: {
@@ -136,7 +136,7 @@ const WishlistCheckout = () => {
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} mb={4}>
         {items.map((item) => (
           <HStack key={item.product._id} spacing={4} align="start">
-            <Image src={item.product.images[0]} boxSize="80px" borderRadius="md" />
+            <Image src={mediaUrl(item.product.images?.[0])} boxSize="80px" borderRadius="md" />
             <Box>
               <Text fontWeight="bold">{item.product.title}</Text>
               <Text fontSize="sm">Rs. {item.product.price}</Text>

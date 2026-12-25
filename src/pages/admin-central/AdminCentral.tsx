@@ -65,6 +65,7 @@ import {
 import { Link } from "react-router-dom";
 import useProducts from "../../hooks/useProducts";
 import Product from "entities/Product";
+import { mediaUrl } from "../../config";
 const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 const AdminCentral: React.FC = () => {
@@ -484,7 +485,7 @@ const AdminCentral: React.FC = () => {
                                   <Td>
                                     <HStack>
                                       <Avatar
-                                        src={product.images[0]}
+                                        src={mediaUrl(product.images?.[0])}
                                         name={product.title}
                                         size="sm"
                                       />
