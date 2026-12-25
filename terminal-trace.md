@@ -17,3 +17,4 @@
 - Shop `http://127.0.0.1:5174`, API 3001, ML 3010. Login nia. Ask shaadi → Gold khussa. For You trained-ranker.
 - Browser after recsys retrain: nia For You shows trained-ranker copy; first card Black lawn with white border. Ask shaadi still Gold khussa.
 - README rewrite only. No new install. Local shop still 5174.
+- README pass 2: purpose, theme, features. No install.

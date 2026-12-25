@@ -1,18 +1,41 @@
 # MeriCloset
 
-A fashion shop that answers a plain-language ask, ranks a personal **For You** feed, and finds similar pieces.
+MeriCloset is a multi-brand fashion shop. A shopper can browse lawn, festive, western, and office pieces, ask for a look in plain language, and get a personal **For You** feed.
+
+The shop theme is calm and wearable: teal brand colour, warm paper background, and a closet that helps you decide. This repo is the React client.
 
 [Live shop](https://mericloset.vercel.app) · [API](https://github.com/saadamir1/mericloset-backend)
 
-Try this: ask `footwear for a shaadi`. Log in as Nia and open **For You**. Open a product to see **Similar pieces**.
+## Purpose
 
-## What it does
+Help a shopper find the right piece faster, then finish the look.
 
-- **Ask the closet** — type a need in English, or a few Urdu words such as `shaadi`. Search mixes keywords with MiniLM meaning match.
-- **For You** — a trained ranker uses what you viewed, what similar shoppers viewed, and the piece text. Each pick can show a short reason.
-- **Similar pieces** — nearest items by meaning, on the product page.
-- Shop tools: outfit builder, complete the look, cheaper dupes, compare, wishlist, closet, and Milo chat.
-- Checkout with Stripe or cash on delivery. Brand and admin portals are included.
+- Ask for an occasion, colour, or budget, including a few Urdu words such as `shaadi`.
+- See pieces that match your taste and what similar shoppers viewed.
+- Save, compare, build an outfit, and check out.
+
+## Theme
+
+Everyday and occasion wear in one closet: lawn suits, festive kurtas, western staples, footwear, and jewellery. Light and dark mode. Pill buttons.
+
+## Features
+
+**Shop**
+- Home catalog with category, brand, sort, and new arrivals
+- Product page with reviews, similar pieces, and complete the look
+- Compare looks, wishlist, Stripe checkout, and cash on delivery
+
+**Style help**
+- **Ask the closet** (`/shop`) — MiniLM meaning search plus keywords. Try `footwear for a shaadi`.
+- **For You** — trained ranker on your views, similar shoppers, and piece text. Short reason chips on each pick.
+- **Outfit builder** — pick an occasion and a seed piece, then get a full look
+- **Closet** — save catalog pieces you want to keep
+- **Milo** — shop chat for product and style questions
+
+**Portals**
+- Shopper login, profile, and order flow
+- Brand portal: products, uploads, analytics
+- Admin portal: brands, users, catalog sheet upload
 
 ## Stack
 
@@ -20,7 +43,7 @@ React 18 · TypeScript · Vite · Chakra UI · Zustand · TanStack Query · Reac
 
 ## Run locally
 
-Start the [backend](https://github.com/saadamir1/mericloset-backend) first, including the ML sidecar.
+Start the [backend](https://github.com/saadamir1/mericloset-backend) first, including the ML sidecar. Search and For You need that API.
 
 ```bash
 git clone https://github.com/saadamir1/mericloset.git
@@ -43,7 +66,7 @@ Open [http://localhost:5173](http://localhost:5173).
 
 Demo shopper after backend seed: `nia@demo.mericloset.local` / `Demo123!`
 
-The live shop UI is on Vercel. Run the API locally for search and For You.
+The live shop UI is on Vercel. Run the API locally for Ask and For You.
 
 ## Scripts
 
