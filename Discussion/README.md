@@ -7,3 +7,4 @@ Notes stay here. Do not delete earlier thoughts.
 - Local test needed Mongo. Old Atlas hostname no longer resolves.
 - Local shop is up again on 5174 with API 3001 and ML 3010.
 - Recsys check: For You stays the trained GBDT ranker. ALS/BPR did not beat it on this catalog.
+- README rewrite: lead with Ask / For You / Similar pieces. Keep run steps and honest demo limits.

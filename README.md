@@ -1,27 +1,26 @@
-# MeriCloset — Frontend
+# MeriCloset
 
-MeriCloset is a multi-brand fashion shop with a personal “For You” feed, outfit builder, compare, wishlist, and closet. It is a BSc Computer Science final year project by **Ammar Bin Yasir**, **Saad Amir**, and **Talha Tanveer**. This repo is the React client.
+A fashion shop that answers a plain-language ask, ranks a personal **For You** feed, and finds similar pieces.
 
-Backend: [mericloset-backend](https://github.com/saadamir1/mericloset-backend).
+[Live shop](https://mericloset.vercel.app) · [API](https://github.com/saadamir1/mericloset-backend)
 
-## What's in it
+Try this: ask `footwear for a shaadi`. Log in as Nia and open **For You**. Open a product to see **Similar pieces**.
 
-- **Ask the closet** — plain-language search with MiniLM meaning match + keyword fusion
-- **For You** — trained ranker on MiniLM, collaborative filtering, and text overlap
-- **Why this pick** — short reason chips on the For You page
-- **Similar pieces**, **Outfit Builder**, **complete the look**, cheaper dupes, Milo chat
-- **Closet** — save catalog pieces you want to keep
-- Search, filters, compare, wishlist, Stripe + cash-on-delivery
-- Brand and admin portals
-- Light/dark mode, teal brand, warm paper background, pill buttons
+## What it does
+
+- **Ask the closet** — type a need in English, or a few Urdu words such as `shaadi`. Search mixes keywords with MiniLM meaning match.
+- **For You** — a trained ranker uses what you viewed, what similar shoppers viewed, and the piece text. Each pick can show a short reason.
+- **Similar pieces** — nearest items by meaning, on the product page.
+- Shop tools: outfit builder, complete the look, cheaper dupes, compare, wishlist, closet, and Milo chat.
+- Checkout with Stripe or cash on delivery. Brand and admin portals are included.
 
 ## Stack
 
-React 18 + TypeScript · Vite · Chakra UI · Zustand · TanStack Query · React Router · Axios · Framer Motion · Stripe.js
+React 18 · TypeScript · Vite · Chakra UI · Zustand · TanStack Query · React Router · Stripe.js
 
-## Running it locally
+## Run locally
 
-Start the [backend](https://github.com/saadamir1/mericloset-backend) first.
+Start the [backend](https://github.com/saadamir1/mericloset-backend) first, including the ML sidecar.
 
 ```bash
 git clone https://github.com/saadamir1/mericloset.git
@@ -29,7 +28,7 @@ cd mericloset
 npm install
 ```
 
-Point `.env.development` at the API:
+Create `.env.development`:
 
 ```env
 PORT=5173
@@ -42,28 +41,29 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173).
 
-Demo shopper (after backend seed): `nia@demo.mericloset.local` / `Demo123!`
+Demo shopper after backend seed: `nia@demo.mericloset.local` / `Demo123!`
+
+The live shop UI is on Vercel. Run the API locally for search and For You.
 
 ## Scripts
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Start the dev server |
-| `npm start` | Same, but auto-opens the browser |
-| `npm run build` | Type-check + production build |
-| `npm run preview` | Preview the production build locally |
+| `npm start` | Same, and open the browser |
+| `npm run build` | Type-check and production build |
+| `npm run preview` | Preview the production build |
 | `npm run lint` | ESLint |
 
-## Honest limits
+## Limits
 
-- Search uses MiniLM text embeddings. Demo photos are colour cards, so there is no CLIP visual search
-- Gold-query eval is on this 24-item demo catalog, not a public fashion click log
-- Demo catalog images are local placeholders until brand photos are uploaded
-- Newsletter footer stores the intent on this device only
+- Search reads product text. Demo photos are colour cards, so there is no visual image search.
+- The catalog is a 24-item demo set.
+- Newsletter signup stays on this device.
 
-## About this project
+## About
 
-University FYP by Ammar Bin Yasir, Saad Amir, and Talha Tanveer.
+University project by Ammar Bin Yasir, Saad Amir, and Talha Tanveer.
 
 - GitHub: [github.com/saadamir1](https://github.com/saadamir1)
 - LinkedIn: [in/saadamir](https://linkedin.com/in/saadamir)
