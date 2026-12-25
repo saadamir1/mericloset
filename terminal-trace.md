@@ -23,3 +23,4 @@
 - Closet slice: `npm run seed` on local Mongo so brand websites and readable SVG ink land. Restarted API on 3001. Vite stayed 5174. No new install. Caches still on D:.
 - Browser: nia closet 4 pieces, note “Need 5 for Eid” saved, Khaadi filter, compare 3, PDP In closet + View on Khaadi, `/checkout` brand-store page, wishlist closet/compare/brand actions.
 - README pass 3: closet shop copy. No install. Shop still 5174.
+- README pass 4: AI-assisted closet wording. No install.

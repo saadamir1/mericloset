@@ -1,6 +1,6 @@
 # MeriCloset
 
-MeriCloset is a closet across brands. A shopper can browse lawn, festive, western, and office pieces from different stores, compare them in one place, save a personal closet, and then open the brand store to buy.
+MeriCloset is an AI-assisted closet across brands. A shopper can browse lawn, festive, western, and office pieces from different stores, compare them in one place, save a personal closet, ask in plain words, get For You picks, and then open the brand store to buy.
 
 The theme is calm and wearable: teal brand colour, warm paper background, and a closet that helps you decide. This repo is the React client.
 
@@ -11,7 +11,7 @@ The theme is calm and wearable: teal brand colour, warm paper background, and a 
 Keep favourite pieces from many brands in one closet, so a shopper does not have to visit each store and forget the last one.
 
 - Compare price, colour, and details side by side.
-- Save pieces, add a note, and get For You picks from taste and views.
+- Save pieces, add a note, and get AI help: Ask search, For You picks, similar pieces, and outfit ideas.
 - Open the brand store when ready to buy. MeriCloset does not take the order.
 
 ## Theme
@@ -25,9 +25,10 @@ Everyday and occasion wear in one closet: lawn suits, festive kurtas, western st
 - Product page with reviews, similar pieces, complete the look, and a brand-store link
 - Compare looks, wishlist, and closet. No shopper checkout.
 
-**Style help**
+**AI style help**
 - **Ask the closet** (`/shop`) — MiniLM meaning search plus keywords. Try `footwear for a shaadi`.
 - **For You** — trained ranker on your views, similar shoppers, and piece text. Short reason chips on each pick.
+- **Similar pieces** — nearest catalog matches on the product page
 - **Outfit builder** — pick an occasion and a seed piece, then get a full look
 - **Closet** — save pieces from many brands, search, filter by brand, add a note, compare, then open the brand store
 - **Milo** — shop chat for product and style questions

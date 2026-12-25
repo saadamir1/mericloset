@@ -14,3 +14,4 @@ Notes stay here. Do not delete earlier thoughts.
 - Closet rebuild: notes, brand filter, search, compare, brand-store links. Shopper checkout pages now explain purchase happens on the brand store.
 - Added closet actions on catalog cards and wishlist. Compare/PDP images use the API upload URL.
 - README pass 3: closet search, catalog add-to-closet, no shopper checkout, brand home links. API README lists closet-item routes and drops checkout.
+- README pass 4: say AI-assisted closet. Name Ask, For You, similar pieces, outfits, and Milo. Closet and compare stay the product.
