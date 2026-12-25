@@ -21,15 +21,15 @@ Everyday and occasion wear in one closet: lawn suits, festive kurtas, western st
 ## Features
 
 **Shop**
-- Home catalog with category, brand, sort, and new arrivals
-- Product page with reviews, similar pieces, and complete the look
-- Compare looks, wishlist, closet notes, and a brand-store link
+- Home catalog with category, brand, sort, new arrivals, and add to closet
+- Product page with reviews, similar pieces, complete the look, and a brand-store link
+- Compare looks, wishlist, and closet. No shopper checkout.
 
 **Style help**
 - **Ask the closet** (`/shop`) — MiniLM meaning search plus keywords. Try `footwear for a shaadi`.
 - **For You** — trained ranker on your views, similar shoppers, and piece text. Short reason chips on each pick.
 - **Outfit builder** — pick an occasion and a seed piece, then get a full look
-- **Closet** — save pieces from many brands, filter by brand, add a note, compare
+- **Closet** — save pieces from many brands, search, filter by brand, add a note, compare, then open the brand store
 - **Milo** — shop chat for product and style questions
 
 **Portals**
@@ -81,7 +81,7 @@ The live shop UI is on Vercel. Run the API locally for Ask and For You.
 ## Limits
 
 - Search reads product text. Demo photos are colour cards, so there is no visual image search.
-- The catalog is a 24-item demo set.
+- The catalog is a 24-item demo set. Brand links open the official store home, because demo pieces have no product-page URL.
 - Newsletter signup stays on this device.
 
 ## About

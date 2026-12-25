@@ -13,3 +13,4 @@ Notes stay here. Do not delete earlier thoughts.
 - Report saved: quantity 5 does not survive a normal brand redirect. Remove shopper quantity/checkout. Keep compare, closet, wishlist, size, price, brand link.
 - Closet rebuild: notes, brand filter, search, compare, brand-store links. Shopper checkout pages now explain purchase happens on the brand store.
 - Added closet actions on catalog cards and wishlist. Compare/PDP images use the API upload URL.
+- README pass 3: closet search, catalog add-to-closet, no shopper checkout, brand home links. API README lists closet-item routes and drops checkout.

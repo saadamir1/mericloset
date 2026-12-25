@@ -13,3 +13,4 @@
 11. 2026-12-25 — Report: 5 units on MeriCloset do not survive a normal brand redirect. Remove shopper quantity/checkout; keep closet tools. File: `reports/Brand redirect quantity handoff.md`.
 12. 2026-12-25 — Closet is the product: notes, brand chips, search, compare, brand-store links. No shopper checkout.
 13. 2026-12-25 — Catalog/wishlist can add to closet. Compare and product images load from the API. Nav uses the menu on mid-size screens.
+14. 2026-12-25 — READMEs match the closet shop: notes, brand-store links, closet-item API, no shopper checkout.
