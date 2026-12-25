@@ -10,3 +10,9 @@
 - About page restored to original brand wording. Public README no longer says later upgrade.
 - MiniLM Ask page `/shop`, home Ask box, PDP Similar pieces. Vite still on 5174.
 - Browser: shaadi footwear → Gold khussa; gift jewellery → Pearl drop earrings; For You uses trained ranker; outfit builder Meaning match.
+
+## 2026-12-25
+
+- Atlas host `mericloset.cvzzz.mongodb.net` DNS does not exist. Local mongod 7.0.16 started on `127.0.0.1:27017`, data `D:\MYAPPS\mongodb\data`.
+- Shop `http://127.0.0.1:5174`, API 3001, ML 3010. Login nia. Ask shaadi → Gold khussa. For You trained-ranker.
+- Browser after recsys retrain: nia For You shows trained-ranker copy; first card Black lawn with white border. Ask shaadi still Gold khussa.
