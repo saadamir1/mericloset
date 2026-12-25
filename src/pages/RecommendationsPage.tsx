@@ -41,6 +41,7 @@ interface ScoreRow {
 
 const SOURCE_COPY: Record<string, string> = {
   "hybrid-rrf": "Ranked from similar shoppers, pieces you viewed, and a diversity pass.",
+  "trained-ranker": "Ranked by the trained style model from pieces you viewed and similar shoppers.",
   "cold-start-profile": "No history yet — ranked from your style quiz and popular pieces.",
   trending: "Popular pieces while we learn your taste.",
 };

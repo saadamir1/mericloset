@@ -32,6 +32,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import OutfitBuilderPage from "./pages/OutfitBuilderPage";
 import ClosetPage from "./pages/ClosetPage";
 import BrandAnalytics from "./pages/brand-central/BrandAnalytics";
+import ShopAskPage from "./pages/ShopAskPage";
 
 const router = createBrowserRouter([
   {
@@ -55,6 +56,7 @@ const router = createBrowserRouter([
       { path: "recommendations/:userId", element: <RecommendationsPage /> },
       { path: "recommendations", element: <RecommendationsPage /> },
       { path: "outfit-builder", element: <OutfitBuilderPage /> },
+      { path: "shop", element: <ShopAskPage /> },
       { path: "closet", element: <ClosetPage /> },
       { path: "compare", element: <ProductComparison /> },
       { path: "checkout", element: <Checkout /> },

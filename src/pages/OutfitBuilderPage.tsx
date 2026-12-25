@@ -57,7 +57,7 @@ const OutfitBuilderPage = () => {
         AI outfit builder
       </Heading>
       <Text color="gray.500" mb={6}>
-        Combines color harmony, content similarity, price affinity, and optional Gemini styling notes.
+        Builds a look from meaning search, then spreads pieces across categories.
       </Text>
 
       <HStack spacing={3} mb={6} flexWrap="wrap">
@@ -96,7 +96,11 @@ const OutfitBuilderPage = () => {
         <VStack align="stretch" spacing={5}>
           <Box bg={cardBg} p={4} borderRadius="xl" borderWidth="1px">
             <HStack mb={2} flexWrap="wrap" gap={2}>
-              <Badge colorScheme="brand">{result.algorithm}</Badge>
+              <Badge colorScheme="brand">
+                {String(result.algorithm || "").includes("minilm")
+                  ? "Meaning match"
+                  : "Style match"}
+              </Badge>
               {result.model && <Badge>Gemini · {result.model}</Badge>}
             </HStack>
             <Text>{result.stylingNote}</Text>

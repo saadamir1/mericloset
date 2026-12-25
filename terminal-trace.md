@@ -8,3 +8,5 @@
 - Vite on `http://127.0.0.1:5174` (5173 held by Innovo)
 - `.env.development.local` points API at `http://localhost:3001/api/v1`
 - About page restored to original brand wording. Public README no longer says later upgrade.
+- MiniLM Ask page `/shop`, home Ask box, PDP Similar pieces. Vite still on 5174.
+- Browser: shaadi footwear → Gold khussa; gift jewellery → Pearl drop earrings; For You uses trained ranker; outfit builder Meaning match.

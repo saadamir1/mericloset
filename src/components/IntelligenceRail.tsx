@@ -26,9 +26,10 @@ import {
   RadioGroup,
   Radio,
   Stack,
+  Input,
 } from "@chakra-ui/react";
-import { Link as RouterLink } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
+import { FormEvent, useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE, mediaUrl } from "../config";
 import {
@@ -57,6 +58,14 @@ const IntelligenceRail = () => {
   const [budget, setBudget] = useState<StyleProfile["budget"]>(profile?.budget || "mid");
   const cardBg = useColorModeValue("white", "gray.800");
   const railBg = useColorModeValue("blackAlpha.50", "whiteAlpha.50");
+  const navigate = useNavigate();
+  const [ask, setAsk] = useState("");
+
+  const submitAsk = (e: FormEvent) => {
+    e.preventDefault();
+    const q = ask.trim();
+    if (q) navigate(`/shop?q=${encodeURIComponent(q)}`);
+  };
 
   useEffect(() => {
     const load = async () => {
@@ -167,6 +176,22 @@ const IntelligenceRail = () => {
           </Button>
         </HStack>
       </HStack>
+
+      <Box as="form" onSubmit={submitAsk} mb={6}>
+        <HStack>
+          <Input
+            value={ask}
+            onChange={(e) => setAsk(e.target.value)}
+            placeholder="Ask in plain words, e.g. footwear for a shaadi"
+            borderRadius="full"
+            bg={cardBg}
+            focusBorderColor="teal.400"
+          />
+          <Button type="submit" size="md" colorScheme="brand">
+            Ask
+          </Button>
+        </HStack>
+      </Box>
 
       {profile && (
         <Wrap mb={5}>

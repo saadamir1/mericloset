@@ -71,6 +71,7 @@ const ProductDetailPage = () => {
   const [recommendationsLoading, setRecommendationsLoading] = useState(true);
   const [aiExplain, setAiExplain] = useState<{ styleScore?: number; explanation?: string; model?: string | null } | null>(null);
   const [dupes, setDupes] = useState<RecommendedProduct[]>([]);
+  const [similar, setSimilar] = useState<RecommendedProduct[]>([]);
 
   const cardBg = useColorModeValue("white", "gray.800");
   const borderColor = useColorModeValue("gray.200", "gray.700");
@@ -144,13 +145,15 @@ const ProductDetailPage = () => {
     (async () => {
       try {
         const profile = JSON.parse(localStorage.getItem("mc_style_profile") || "null");
-        const [{ data: explain }, { data: dupeData }] = await Promise.all([
+        const [{ data: explain }, { data: dupeData }, { data: similarData }] = await Promise.all([
           axios.post(`${API_BASE}/intelligence/explain`, { productId: product.id, profile }),
           axios.get(`${API_BASE}/intelligence/dupes/${product.id}`),
+          axios.get(`${API_BASE}/intelligence/similar/${product.id}`),
         ]);
         if (!cancelled) {
           setAiExplain(explain);
           setDupes(dupeData.products || []);
+          setSimilar(similarData.products || []);
         }
       } catch {
         /* optional AI layer */
@@ -349,6 +352,35 @@ const ProductDetailPage = () => {
           </Box>
         )}
       </Box>
+
+      {similar.length > 0 && (
+        <Box mt={12}>
+          <Heading as="h2" size="md" mb={4} textAlign="center">
+            Similar pieces
+          </Heading>
+          <Text textAlign="center" color="gray.500" mb={5} fontSize="sm">
+            Nearest looks by meaning, with a lift for the same kind of piece
+          </Text>
+          <SimpleGrid columns={{ base: 2, md: 4 }} spacing={4}>
+            {similar.slice(0, 4).map((d) => (
+              <Box
+                key={d._id}
+                borderWidth="1px"
+                borderColor={borderColor}
+                borderRadius="lg"
+                p={3}
+                bg={cardBg}
+                cursor="pointer"
+                onClick={() => handleViewProduct(d.slug ?? d._id)}
+              >
+                <Image src={mediaUrl(d.images?.[0])} h="140px" w="100%" objectFit="cover" borderRadius="md" mb={2} />
+                <Text fontSize="sm" fontWeight="600" noOfLines={2}>{d.title}</Text>
+                <Text color="brand.500" fontWeight="bold">Rs. {d.price}</Text>
+              </Box>
+            ))}
+          </SimpleGrid>
+        </Box>
+      )}
 
       {dupes.length > 0 && (
         <Box mt={12}>

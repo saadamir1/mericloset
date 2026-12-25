@@ -141,11 +141,16 @@ const NavBar: React.FC<NavBarProps> = ({ style }) => {
   // Search handling
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSearchText(searchValue);
-    if (window.location.pathname !== "/") {
-      window.location.href = "/";
-    }
+    const q = searchValue.trim();
+    setSearchText(q);
     setSearchOpen(false);
+    if (q.split(/\s+/).length >= 2 || /under|shaadi|eid|office|wedding/i.test(q)) {
+      navigate(`/shop?q=${encodeURIComponent(q)}`);
+      return;
+    }
+    if (window.location.pathname !== "/") {
+      navigate("/");
+    }
   };
 
   // Handle comparison button click
@@ -182,6 +187,12 @@ const NavBar: React.FC<NavBarProps> = ({ style }) => {
       icon: <FaMagic />,
       to: "/outfit-builder",
       isActive: location.pathname.includes("/outfit-builder")
+    },
+    {
+      label: "Ask",
+      icon: <FaSearch />,
+      to: "/shop",
+      isActive: location.pathname.includes("/shop")
     },
     {
       label: "Closet",

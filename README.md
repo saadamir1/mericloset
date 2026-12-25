@@ -6,9 +6,10 @@ Backend: [mericloset-backend](https://github.com/saadamir1/mericloset-backend).
 
 ## What's in it
 
-- **For You** — hybrid ranker: item-item collaborative filtering, TF-IDF content, style-quiz cold start, popularity fallback, then diversity re-rank
+- **Ask the closet** — plain-language search with MiniLM meaning match + keyword fusion
+- **For You** — trained ranker on MiniLM, collaborative filtering, and text overlap
 - **Why this pick** — short reason chips on the For You page
-- **Outfit Builder**, **complete the look**, cheaper dupes, Milo chat
+- **Similar pieces**, **Outfit Builder**, **complete the look**, cheaper dupes, Milo chat
 - **Closet** — save catalog pieces you want to keep
 - Search, filters, compare, wishlist, Stripe + cash-on-delivery
 - Brand and admin portals
@@ -55,7 +56,8 @@ Demo shopper (after backend seed): `nia@demo.mericloset.local` / `Demo123!`
 
 ## Honest limits
 
-- Ranker is classical IR/CF on the live catalog, not a trained two-tower / CLIP model
+- Search uses MiniLM text embeddings. Demo photos are colour cards, so there is no CLIP visual search
+- Gold-query eval is on this 24-item demo catalog, not a public fashion click log
 - Demo catalog images are local placeholders until brand photos are uploaded
 - Newsletter footer stores the intent on this device only
 
