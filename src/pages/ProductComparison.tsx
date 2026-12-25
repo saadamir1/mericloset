@@ -30,6 +30,8 @@ import {
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { FaTrash, FaSearch } from "react-icons/fa";
 import useComparedProducts from "../hooks/useComparedProducts";
+import { brandStoreLabel, brandStoreUrl } from "../lib/brandStores";
+import { mediaUrl } from "../config";
 import userStore from "../userStore";
 import axios from "axios";
 const baseURL = import.meta.env.VITE_API_BASE_URL;
@@ -318,7 +320,7 @@ const formatSizesArray = (sizes: any) =>
                 borderRadius="md"
               >
                 <Image
-                  src={product.images[0]}
+                  src={mediaUrl(product.images?.[0])}
                   alt={product.title}
                   maxHeight="200px"
                   objectFit="contain"
@@ -374,7 +376,7 @@ const formatSizesArray = (sizes: any) =>
 
       {/* Improved Comparison Table */}
       <Box 
-        overflow="hidden" 
+        overflowX="auto"
         bg={cardBg} 
         borderRadius="lg" 
         boxShadow="md" 
@@ -433,6 +435,23 @@ const formatSizesArray = (sizes: any) =>
                   {product.brand}
                 </Td>
               ))}
+            </Tr>
+            <Tr>
+              <Td fontWeight="medium">Brand store</Td>
+              {products.map((product) => {
+                const store = brandStoreUrl(product.brand);
+                return (
+                  <Td key={`${product.id}-store`} textAlign="center">
+                    {store ? (
+                      <a href={store} target="_blank" rel="noreferrer">
+                        {brandStoreLabel(product.brand)}
+                      </a>
+                    ) : (
+                      "—"
+                    )}
+                  </Td>
+                );
+              })}
             </Tr>
             <Tr>
               <Td fontWeight="medium">Price</Td>

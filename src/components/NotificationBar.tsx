@@ -12,11 +12,11 @@ const NotificationBar: React.FC = () => {
 
   useEffect(() => {
     const messages = [
-      "Discover Top Brands and Exclusive Collections in One Place!",
-      "Trusted by Junaid Jamshed, Nishat, Bareez, and more.",
-      "Join us and explore the latest fashion trends.",
-      "Exclusive collections only a click away.",
-      "Quality and trust in every product we offer.",
+      "Compare pieces from many brands in one closet.",
+      "Save a note, then buy on the brand store.",
+      "Khaadi, J., Sapphire, Gul Ahmed, Outfitters — side by side.",
+      "Wishlist for hearts. Closet for the pieces you plan around.",
+      "MeriCloset does not take the order. The brand store does.",
     ];
 
     const updateMessage = () => {

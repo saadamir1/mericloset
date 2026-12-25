@@ -1,8 +1,7 @@
 import { Box, Flex, Text, Icon, useColorModeValue } from "@chakra-ui/react";
-import { FaShippingFast, FaRegClock, FaUndo } from "react-icons/fa";
+import { FaBalanceScale, FaArchive, FaExternalLinkAlt } from "react-icons/fa";
 
 const InfoSection = () => {
-  
   const textColor = useColorModeValue("gray.900", "white");
   const subTextColor = useColorModeValue("gray.600", "gray.400");
 
@@ -13,29 +12,29 @@ const InfoSection = () => {
       align="center"
       bg="transparent"
       p={6}
-      mt={0} 
+      mt={0}
       position="relative"
     >
       <Box textAlign="center" p={3}>
-        <Icon as={FaShippingFast} boxSize={8} color="green.500" />
+        <Icon as={FaBalanceScale} boxSize={8} color="brand.500" />
         <Text mt={3} fontWeight="bold" fontSize={{ base: "lg", lg: "xl" }} color={textColor}>
-          Free Shipping
+          Compare brands
         </Text>
-        <Text fontSize="md" color={subTextColor}>For orders over $50</Text>
+        <Text fontSize="md" color={subTextColor}>Price, colour, and details side by side</Text>
       </Box>
       <Box textAlign="center" p={3}>
-        <Icon as={FaUndo} boxSize={8} color="red.500" />
+        <Icon as={FaArchive} boxSize={8} color="brand.500" />
         <Text mt={3} fontWeight="bold" fontSize={{ base: "lg", lg: "xl" }} color={textColor}>
-          Money Back Guarantee
+          Keep a closet
         </Text>
-        <Text fontSize="md" color={subTextColor}>If goods are defective</Text>
+        <Text fontSize="md" color={subTextColor}>Save pieces you like from many stores</Text>
       </Box>
       <Box textAlign="center" p={3}>
-        <Icon as={FaRegClock} boxSize={8} color="blue.500" />
+        <Icon as={FaExternalLinkAlt} boxSize={8} color="brand.500" />
         <Text mt={3} fontWeight="bold" fontSize={{ base: "lg", lg: "xl" }} color={textColor}>
-          Online Support 24/7
+          Buy on the brand store
         </Text>
-        <Text fontSize="md" color={subTextColor}>Dedicated support</Text>
+        <Text fontSize="md" color={subTextColor}>MeriCloset does not take the order</Text>
       </Box>
     </Flex>
   );

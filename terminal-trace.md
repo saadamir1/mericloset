@@ -18,3 +18,7 @@
 - Browser after recsys retrain: nia For You shows trained-ranker copy; first card Black lawn with white border. Ask shaadi still Gold khussa.
 - README rewrite only. No new install. Local shop still 5174.
 - README pass 2: purpose, theme, features. No install.
+- Cart-handoff research: curl docs + live brand homepages/`/.well-known/ucp` into `D:\MYAPPS\mericloset\research_notes\Brand redirect quantity handoff\_fetch`. Notes: `cart_handoff.md`. No app install. Shop still 5174.
+- Report writer: parsed UCP JSON for Outfitters/Generation/Gul Ahmed/Alkaram `/buy` endpoints. Wrote `D:\MYAPPS\mericloset\reports\Brand redirect quantity handoff.md`. No install.
+- Closet slice: `npm run seed` on local Mongo so brand websites and readable SVG ink land. Restarted API on 3001. Vite stayed 5174. No new install. Caches still on D:.
+- Browser: nia closet 4 pieces, note “Need 5 for Eid” saved, Khaadi filter, compare 3, PDP In closet + View on Khaadi, `/checkout` brand-store page, wishlist closet/compare/brand actions.

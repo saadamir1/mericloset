@@ -15,7 +15,7 @@ import {
   Badge,
 } from "@chakra-ui/react";
 import { Link } from "react-router-dom";
-import { FaHeart, FaBalanceScale } from "react-icons/fa";
+import { FaHeart, FaBalanceScale, FaArchive } from "react-icons/fa";
 import axios from "axios";
 import userStore from "../userStore";
 import useComparisonStore from "../comparisonStore";
@@ -41,6 +41,7 @@ const ProductCard = ({ product }: Props) => {
   const priceColor = useColorModeValue("ink.900", "white");
   const mutedHeart = useColorModeValue("gray.400", "gray.500");
   const mutedCompare = useColorModeValue("gray.400", "gray.500");
+  const mutedCloset = useColorModeValue("gray.400", "gray.500");
   const actionBg = useColorModeValue("whiteAlpha.900", "blackAlpha.600");
   const heartColor = isWishlisted ? "red.400" : mutedHeart;
   const compareColor = isInComparison(product.id) ? "brand.500" : mutedCompare;
@@ -99,6 +100,27 @@ const ProductCard = ({ product }: Props) => {
     }
   };
 
+  const handleAddToCloset = async () => {
+    if (!user?.id) {
+      toast({ title: "Please log in to use your closet.", status: "error", duration: 2000, isClosable: true });
+      return;
+    }
+    const token = localStorage.getItem("token");
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    try {
+      const { data } = await axios.get(`${API_BASE}/closets/${user.id}`, { headers });
+      let closetId = Array.isArray(data) && data[0] ? data[0]._id || data[0].id : null;
+      if (!closetId) {
+        const created = await axios.post(`${API_BASE}/closets`, { userId: user.id, name: "My closet" }, { headers });
+        closetId = created.data._id || created.data.id;
+      }
+      await axios.post(`${API_BASE}/closet-items/${closetId}/items`, { productId: product.id }, { headers });
+      toast({ title: "Added to closet", status: "success", duration: 1600, isClosable: true });
+    } catch {
+      toast({ title: "Could not add to closet", status: "error", duration: 2000, isClosable: true });
+    }
+  };
+
   const handleCompareToggle = () => {
     if (isInComparison(product.id)) {
       removeFromComparison(product.id);
@@ -151,6 +173,18 @@ const ProductCard = ({ product }: Props) => {
             aria-label="Compare"
             size="sm"
             onClick={handleCompareToggle}
+            variant="solid"
+            bg={actionBg}
+            borderRadius="full"
+          />
+        </Tooltip>
+        <Tooltip label="Add to closet">
+          <IconButton
+            icon={<FaArchive />}
+            color={mutedCloset}
+            aria-label="Add to closet"
+            size="sm"
+            onClick={handleAddToCloset}
             variant="solid"
             bg={actionBg}
             borderRadius="full"

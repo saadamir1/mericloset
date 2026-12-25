@@ -24,8 +24,7 @@ import AdminErrorPage from "@pages/admin-central/AdminErrorPage";
 import AdminCentral from "@pages/admin-central/AdminCentral";
 import RecommendationsPage from "./pages/RecommendationsPage";
 import ProductComparison from "@pages/ProductComparison";
-import Checkout from "./pages/checkout";
-import WishlistCheckout from "./pages/WishlistCheckout";
+import BrandLeavePage from "./pages/BrandLeavePage";
 import FeedbackPage from "./pages/FeedBackPage";
 import ProductReviewPage from "./pages/ProductReviewPage";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -59,8 +58,8 @@ const router = createBrowserRouter([
       { path: "shop", element: <ShopAskPage /> },
       { path: "closet", element: <ClosetPage /> },
       { path: "compare", element: <ProductComparison /> },
-      { path: "checkout", element: <Checkout /> },
-      { path: "wishlist-checkout", element: <WishlistCheckout /> },
+      { path: "checkout", element: <BrandLeavePage /> },
+      { path: "wishlist-checkout", element: <BrandLeavePage /> },
       { path: "feedback", element: <FeedbackPage /> },
       { path: "product-review/:productId", element: <ProductReviewPage /> },
       { path: "success", element: <HomePage /> },

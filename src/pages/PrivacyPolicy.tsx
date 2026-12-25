@@ -17,7 +17,7 @@ const PrivacyPolicy = () => {
 
       <Section title="Information We Collect">
         We collect personal information such as your name, email address, and
-        body measurements when you sign up or make a purchase. We also gather
+        body measurements when you sign up or save pieces to your closet. We also gather
         non-personal data like device type, IP address, and usage preferences.
       </Section>
 

@@ -52,11 +52,22 @@ const HomePage = () => {
           MeriCloset
         </Heading>
         <Text fontSize={{ base: "md", md: "lg" }} maxW="36ch" opacity={0.9} mb={6}>
-          Style picks, outfit help, and a closet that stays calm while you decide.
+          Compare pieces from many brands, keep a closet, then buy on the brand store.
         </Text>
         <HStack spacing={3} flexWrap="wrap">
           <Button as={RouterLink} to={uid ? `/recommendations/${uid}` : "/recommendations"} size="md">
             Your AI picks
+          </Button>
+          <Button
+            as={RouterLink}
+            to="/closet"
+            size="md"
+            variant="outline"
+            borderColor="whiteAlpha.700"
+            color="white"
+            _hover={{ bg: "whiteAlpha.200" }}
+          >
+            Open closet
           </Button>
           <Button
             as={RouterLink}

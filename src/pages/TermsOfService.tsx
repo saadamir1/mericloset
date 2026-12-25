@@ -35,7 +35,8 @@ const TermsOfService = () => {
           <AccordionPanel pb={4} color={descriptionColor}>
             You must be at least 13 years old to use our app. Do not use MeriCloset
             for illegal purposes. You are responsible for maintaining the security
-            of your account.
+            of your account. MeriCloset is a closet and compare tool. Purchase,
+            payment, and delivery happen on the brand store.
           </AccordionPanel>
         </AccordionItem>
 

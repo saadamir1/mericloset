@@ -1,18 +1,18 @@
 # MeriCloset
 
-MeriCloset is a multi-brand fashion shop. A shopper can browse lawn, festive, western, and office pieces, ask for a look in plain language, and get a personal **For You** feed.
+MeriCloset is a closet across brands. A shopper can browse lawn, festive, western, and office pieces from different stores, compare them in one place, save a personal closet, and then open the brand store to buy.
 
-The shop theme is calm and wearable: teal brand colour, warm paper background, and a closet that helps you decide. This repo is the React client.
+The theme is calm and wearable: teal brand colour, warm paper background, and a closet that helps you decide. This repo is the React client.
 
 [Live shop](https://mericloset.vercel.app) · [API](https://github.com/saadamir1/mericloset-backend)
 
 ## Purpose
 
-Help a shopper find the right piece faster, then finish the look.
+Keep favourite pieces from many brands in one closet, so a shopper does not have to visit each store and forget the last one.
 
-- Ask for an occasion, colour, or budget, including a few Urdu words such as `shaadi`.
-- See pieces that match your taste and what similar shoppers viewed.
-- Save, compare, build an outfit, and check out.
+- Compare price, colour, and details side by side.
+- Save pieces, add a note, and get For You picks from taste and views.
+- Open the brand store when ready to buy. MeriCloset does not take the order.
 
 ## Theme
 
@@ -23,23 +23,23 @@ Everyday and occasion wear in one closet: lawn suits, festive kurtas, western st
 **Shop**
 - Home catalog with category, brand, sort, and new arrivals
 - Product page with reviews, similar pieces, and complete the look
-- Compare looks, wishlist, Stripe checkout, and cash on delivery
+- Compare looks, wishlist, closet notes, and a brand-store link
 
 **Style help**
 - **Ask the closet** (`/shop`) — MiniLM meaning search plus keywords. Try `footwear for a shaadi`.
 - **For You** — trained ranker on your views, similar shoppers, and piece text. Short reason chips on each pick.
 - **Outfit builder** — pick an occasion and a seed piece, then get a full look
-- **Closet** — save catalog pieces you want to keep
+- **Closet** — save pieces from many brands, filter by brand, add a note, compare
 - **Milo** — shop chat for product and style questions
 
 **Portals**
-- Shopper login, profile, and order flow
+- Shopper login, profile, closet, and wishlist
 - Brand portal: products, uploads, analytics
 - Admin portal: brands, users, catalog sheet upload
 
 ## Stack
 
-React 18 · TypeScript · Vite · Chakra UI · Zustand · TanStack Query · React Router · Stripe.js
+React 18 · TypeScript · Vite · Chakra UI · Zustand · TanStack Query · React Router
 
 ## Run locally
 

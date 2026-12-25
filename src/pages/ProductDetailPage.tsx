@@ -21,16 +21,13 @@ import {
   AlertTitle,
   Divider,
   useToast,
-  NumberInput,
-  NumberInputField,
-  NumberInputStepper,
-  NumberIncrementStepper,
-  NumberDecrementStepper,
   HStack,
   Badge,
 } from "@chakra-ui/react";
 import { useParams, useNavigate } from "react-router-dom";
-import { FaRulerCombined, FaHeart, FaArchive } from "react-icons/fa";
+import { FaRulerCombined, FaHeart, FaArchive, FaBalanceScale, FaExternalLinkAlt } from "react-icons/fa";
+import { brandStoreLabel, brandStoreUrl } from "../lib/brandStores";
+import useComparisonStore from "../comparisonStore";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -62,8 +59,9 @@ const ProductDetailPage = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [selectedThumbnailIndex, setSelectedThumbnailIndex] = useState<number>(0);
   const [isWishlisted, setIsWishlisted] = useState(false);
-  const [quantity, setQuantity] = useState<number>(1);
+  const [inCloset, setInCloset] = useState(false);
   const hasFetched = useRef(false);
+  const { addToComparison, isInComparison } = useComparisonStore();
   const toast = useToast();
   const { user } = userStore();
   const navigate = useNavigate();
@@ -75,11 +73,10 @@ const ProductDetailPage = () => {
 
   const cardBg = useColorModeValue("white", "gray.800");
   const borderColor = useColorModeValue("gray.200", "gray.700");
-  const themeColor = useColorModeValue("green.500", "green.300");
 
   useEffect(() => {
     if (product && product.images.length > 0) {
-      setMainImage(product.images[0]);
+      setMainImage(mediaUrl(product.images[0]));
     }
   }, [product]);
 
@@ -96,6 +93,20 @@ const ProductDetailPage = () => {
     };
     fetchFavorites();
   }, [product, user]);
+
+  useEffect(() => {
+    const uid = user?.id || user?._id;
+    if (!uid || !product?.id) return;
+    const token = localStorage.getItem("token");
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    axios
+      .get(`${baseURL}/closets/${uid}`, { headers })
+      .then(({ data }) => {
+        const items = Array.isArray(data) && data[0]?.items ? data[0].items : [];
+        setInCloset(items.some((item: any) => (item.product?._id || item.product) === product.id));
+      })
+      .catch(() => setInCloset(false));
+  }, [product?.id, user?.id, user?._id]);
 
   useEffect(() => {
     if (!product?.id) return;
@@ -165,22 +176,11 @@ const ProductDetailPage = () => {
   }, [product?.id]);
 
   const handleThumbnailClick = (image: string, index: number) => {
-    setMainImage(image);
+    setMainImage(mediaUrl(image));
     setSelectedThumbnailIndex(index);
   };
 
-  const handleBuyNow = () => {
-    if (!product) return;
-    const order = {
-      productId: product.id,
-      title: product.title,
-      price: product.price,
-      quantity,
-      image: product.images[0],
-    };
-    localStorage.setItem("checkout_order", JSON.stringify(order));
-    navigate("/checkout");
-  };
+  const storeUrl = brandStoreUrl(typeof product?.brand === "string" ? product.brand : "");
 
   const handleWishlistToggle = async () => {
     if (!user || !user.id || !product?.id) {
@@ -218,7 +218,8 @@ const ProductDetailPage = () => {
         closetId = created.data._id || created.data.id;
       }
       await axios.post(`${baseURL}/closet-items/${closetId}/items`, { productId: product.id }, { headers });
-      toast({ title: "Added to closet", status: "success", duration: 2000, isClosable: true });
+      setInCloset(true);
+      toast({ title: inCloset ? "Already in closet" : "Added to closet", status: "success", duration: 2000, isClosable: true });
     } catch {
       toast({ title: "Could not add to closet", status: "error", duration: 2000, isClosable: true });
     }
@@ -257,7 +258,7 @@ const ProductDetailPage = () => {
           <Flex mt={4} gap={2} overflowX="auto" pb={2}>
             {product.images.map((image, index) => (
               <Box key={index} cursor="pointer" onClick={() => handleThumbnailClick(image, index)}>
-                <Image src={image} width="80px" height="80px" borderRadius="md" objectFit="cover" border="2px solid" borderColor={selectedThumbnailIndex === index ? "green.500" : "transparent"} />
+                <Image src={mediaUrl(image)} width="80px" height="80px" borderRadius="md" objectFit="cover" border="2px solid" borderColor={selectedThumbnailIndex === index ? "green.500" : "transparent"} />
               </Box>
             ))}
           </Flex>
@@ -279,26 +280,37 @@ const ProductDetailPage = () => {
           <ProductAttributes product={product} />
           <Divider my={4} />
 
-          <HStack mt={4} align="flex-end">
-            <Box>
-              <Text fontWeight="bold" mb={1}>Quantity</Text>
-              <NumberInput size="md" maxW="100px" min={1} value={quantity} onChange={(val) => setQuantity(parseInt(val))} focusBorderColor={themeColor} borderColor={themeColor}>
-                <NumberInputField />
-                <NumberInputStepper>
-                  <NumberIncrementStepper />
-                  <NumberDecrementStepper />
-                </NumberInputStepper>
-              </NumberInput>
-            </Box>
-            <Button colorScheme="blue" onClick={handleBuyNow}>Buy Now</Button>
+          <Text mt={4} fontSize="sm" color="gray.500">
+            Save it, compare it, then buy on the brand store. MeriCloset does not take the order.
+          </Text>
+          <HStack spacing={3} mt={4} wrap="wrap">
+            <Button onClick={handleAddToCloset} leftIcon={<FaArchive />} colorScheme="brand" variant={inCloset ? "outline" : "solid"}>
+              {inCloset ? "In closet" : "Add to closet"}
+            </Button>
+            {storeUrl ? (
+              <Button as="a" href={storeUrl} target="_blank" rel="noreferrer" rightIcon={<FaExternalLinkAlt />} variant="outline">
+                {brandStoreLabel(typeof product.brand === "string" ? product.brand : "")}
+              </Button>
+            ) : (
+              <Button isDisabled variant="outline">Brand store link not ready</Button>
+            )}
           </HStack>
-          <HStack spacing={3} mt={4}>
+          <HStack spacing={3} mt={4} wrap="wrap">
             <Button onClick={onOpen} leftIcon={<FaRulerCombined />} variant="outline" colorScheme="green" size="sm">Size Chart</Button>
             <Button onClick={handleWishlistToggle} leftIcon={<FaHeart color={isWishlisted ? "red" : undefined} />} variant="outline" colorScheme={isWishlisted ? "red" : "green"} size="sm">
               {isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
             </Button>
-            <Button onClick={handleAddToCloset} leftIcon={<FaArchive />} variant="outline" colorScheme="brand" size="sm">
-              Add to closet
+            <Button
+              leftIcon={<FaBalanceScale />}
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                addToComparison(product.id);
+                toast({ title: "Added to compare", status: "success", duration: 1500, isClosable: true });
+              }}
+              isDisabled={isInComparison(product.id)}
+            >
+              {isInComparison(product.id) ? "In compare" : "Compare"}
             </Button>
           </HStack>
 

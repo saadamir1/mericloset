@@ -14,10 +14,13 @@ import {
   Heading,
   Badge,
   Flex,
-  Checkbox,
   HStack,
+  useToast,
 } from "@chakra-ui/react";
-import { FaHeart, FaTrash, FaCheckCircle } from "react-icons/fa";
+import { FaHeart, FaTrash, FaBalanceScale } from "react-icons/fa";
+import useComparisonStore from "../comparisonStore";
+import { brandStoreLabel, brandStoreUrl } from "../lib/brandStores";
+import { API_BASE, mediaUrl } from "../config";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import greenAnimated from "../assets/greenanimated.mp4";
@@ -51,8 +54,9 @@ const WishlistPage: React.FC = () => {
 
   const [wishlist, setWishlist] = useState<WishlistItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const { user } = userStore();
+  const toast = useToast();
+  const { addToComparison, isInComparison } = useComparisonStore();
 
   useEffect(() => {
     const fetchWishlist = async () => {
@@ -88,35 +92,23 @@ const WishlistPage: React.FC = () => {
     }
   };
 
-  const handleSelectItem = (productId: string) => {
-    setSelectedItems((prev) =>
-      prev.includes(productId)
-        ? prev.filter((id) => id !== productId)
-        : [...prev, productId]
-    );
-  };
-
-  const toggleSelectAll = () => {
-    if (selectedItems.length === wishlist.length) {
-      setSelectedItems([]);
-    } else {
-      setSelectedItems(wishlist.map((item) => item.product._id));
+  const addToCloset = async (productId: string) => {
+    if (!user?.id) return;
+    const token = localStorage.getItem("token");
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    try {
+      const { data } = await axios.get(`${API_BASE}/closets/${user.id}`, { headers });
+      let closetId = Array.isArray(data) && data[0] ? data[0]._id || data[0].id : null;
+      if (!closetId) {
+        const created = await axios.post(`${API_BASE}/closets`, { userId: user.id, name: "My closet" }, { headers });
+        closetId = created.data._id || created.data.id;
+      }
+      await axios.post(`${API_BASE}/closet-items/${closetId}/items`, { productId }, { headers });
+      toast({ title: "Added to closet", status: "success", duration: 1600, isClosable: true });
+    } catch {
+      toast({ title: "Could not add to closet", status: "error", duration: 2000, isClosable: true });
     }
   };
-
-  const handleWishlistCheckout = () => {
-    const selected = wishlist.filter((item) =>
-      selectedItems.includes(item.product._id)
-    );
-    if (selected.length === 0) return;
-
-    localStorage.setItem("wishlist_checkout_items", JSON.stringify(selected));
-    navigate("/wishlist-checkout");
-  };
-
-  const totalSelected = wishlist
-    .filter((item) => selectedItems.includes(item.product._id))
-    .reduce((acc, item) => acc + item.product.price, 0);
 
   return (
     <Container maxW="container.xl" py={8}>
@@ -125,11 +117,9 @@ const WishlistPage: React.FC = () => {
           My Wishlist
         </Heading>
 
-        {wishlist.length > 0 && (
-          <Button onClick={toggleSelectAll} mb={4} colorScheme="teal" variant="outline" size="sm">
-            {selectedItems.length === wishlist.length ? "Deselect All" : "Select All"}
-          </Button>
-        )}
+        <Text mb={4} color={secondaryTextColor}>
+          Hearts you saved. Move a piece to your closet, compare, or open the brand store.
+        </Text>
 
         {wishlist.length === 0 && !loading && (
           <Flex justify="center" align="center" width="100%">
@@ -170,21 +160,8 @@ const WishlistPage: React.FC = () => {
                   transition="all 0.3s ease"
                   _hover={{ transform: "scale(1.02)", boxShadow: "xl" }}
                 >
-                  <HStack spacing={2} mb={2} align="center">
-                    <Checkbox
-                      colorScheme="teal"
-                      isChecked={selectedItems.includes(item.product._id)}
-                      onChange={() => handleSelectItem(item.product._id)}
-                      icon={<FaCheckCircle />}
-                      size="lg"
-                      borderColor={highlightColor}
-                    />
-                    <Text fontSize="sm" fontWeight="medium" color={secondaryTextColor}>
-                      Select for Checkout
-                    </Text>
-                  </HStack>
                   <Image
-                    src={item.product.images.length > 0 ? item.product.images[0] : "https://via.placeholder.com/200"}
+                    src={item.product.images.length > 0 ? mediaUrl(item.product.images[0]) : "https://via.placeholder.com/200"}
                     alt={item.product.title}
                     borderRadius="lg"
                     height="220px"
@@ -206,37 +183,51 @@ const WishlistPage: React.FC = () => {
                     <Text fontWeight="bold" fontSize="xl" color={highlightColor} mt={2}>
                       Rs. {item.product.price.toFixed(2)}
                     </Text>
-                    <Button
-                      leftIcon={<FaTrash />}
-                      colorScheme="red"
-                      size="sm"
-                      mt={4}
-                      w="full"
-                      borderRadius="full"
-                      onClick={() => removeFromWishlist(item.product._id)}
-                    >
-                      Remove
-                    </Button>
+                    <HStack mt={4} wrap="wrap">
+                      <Button size="sm" colorScheme="brand" onClick={() => addToCloset(item.product._id)}>
+                        Add to closet
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        leftIcon={<FaBalanceScale />}
+                        onClick={() => {
+                          addToComparison(item.product._id);
+                          toast({ title: "Added to compare", status: "success", duration: 1500, isClosable: true });
+                        }}
+                        isDisabled={isInComparison(item.product._id)}
+                      >
+                        {isInComparison(item.product._id) ? "In compare" : "Compare"}
+                      </Button>
+                      <Button size="sm" variant="outline" onClick={() => navigate(`/products/${item.product._id}`)}>
+                        View
+                      </Button>
+                      {brandStoreUrl(item.product.brand) && (
+                        <Button
+                          as="a"
+                          href={brandStoreUrl(item.product.brand)}
+                          target="_blank"
+                          rel="noreferrer"
+                          size="sm"
+                          variant="outline"
+                        >
+                          {brandStoreLabel(item.product.brand)}
+                        </Button>
+                      )}
+                      <Button
+                        leftIcon={<FaTrash />}
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => removeFromWishlist(item.product._id)}
+                      >
+                        Remove
+                      </Button>
+                    </HStack>
                   </Box>
                 </GridItem>
               ))}
             </Grid>
 
-            {selectedItems.length > 0 && (
-              <Box mt={8}>
-                <Text fontWeight="bold" fontSize="lg" mb={2}>
-                  Selected Items Total: Rs. {totalSelected.toFixed(2)}
-                </Text>
-                <Button
-                  colorScheme="green"
-                  size="lg"
-                  borderRadius="full"
-                  onClick={handleWishlistCheckout}
-                >
-                  Checkout Selected
-                </Button>
-              </Box>
-            )}
           </>
         )}
       </Box>
@@ -245,5 +236,3 @@ const WishlistPage: React.FC = () => {
 };
 
 export default WishlistPage;
-// This code defines a WishlistPage component that displays a user's wishlist items.
-// It allows users to select items for checkout, remove items from the wishlist, and navigate to a checkout page.

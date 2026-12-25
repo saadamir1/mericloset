@@ -9,3 +9,7 @@
 7. 2026-12-25 — For You industry check. Same UI. Ranker retrained; live demo users expanded.
 8. 2026-12-25 — README rewritten: Ask, For You, similar pieces first. Short run steps.
 9. 2026-12-25 — README expanded: purpose, theme, shop / style / portal features.
+10. 2026-12-25 — Research: brand redirect cart/quantity handoff. Shopify permalinks can carry size+qty; most other brands cannot. Notes in `research_notes/Brand redirect quantity handoff/cart_handoff.md`.
+11. 2026-12-25 — Report: 5 units on MeriCloset do not survive a normal brand redirect. Remove shopper quantity/checkout; keep closet tools. File: `reports/Brand redirect quantity handoff.md`.
+12. 2026-12-25 — Closet is the product: notes, brand chips, search, compare, brand-store links. No shopper checkout.
+13. 2026-12-25 — Catalog/wishlist can add to closet. Compare and product images load from the API. Nav uses the menu on mid-size screens.

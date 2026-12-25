@@ -44,6 +44,9 @@ const Footer = () => {
     <Box as="footer" bg="gray.800" color="gray.100" py={5} px={2} textAlign="center" position="relative">
       <VStack spacing={4}>
         <HStack justify="center" spacing={4}>
+          <Link href="/closet" fontSize="sm" _hover={{ textDecoration: 'underline' }}>
+            Closet
+          </Link>
           <Link href="/wishlist" fontSize="sm" _hover={{ textDecoration: 'underline' }}>
             Wishlist
           </Link>
@@ -94,6 +97,7 @@ const Footer = () => {
           <Text fontWeight="bold" color="white">Account</Text>
           <Link href="/profile" fontSize="sm" _hover={{ textDecoration: 'underline' }}>My Account</Link>
           <Link href="/recommendations" fontSize="sm" _hover={{ textDecoration: 'underline' }}>AI picks</Link>
+          <Link href="/closet" fontSize="sm" _hover={{ textDecoration: 'underline' }}>Closet</Link>
           <Link href="/wishlist" fontSize="sm" _hover={{ textDecoration: 'underline' }}>Wishlist</Link>
         </VStack>
 

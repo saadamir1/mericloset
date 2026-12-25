@@ -9,3 +9,7 @@ Notes stay here. Do not delete earlier thoughts.
 - Recsys check: For You stays the trained GBDT ranker. ALS/BPR did not beat it on this catalog.
 - README rewrite: lead with Ask / For You / Similar pieces. Keep run steps and honest demo limits.
 - README pass 2: add purpose, shop theme, and grouped features. Keep it decent, not long.
+- Brand redirect: can we send size + qty + cart? Shopify yes via permalink. Khaadi/Sapphire not a public add URL. Most aggregators send the product page.
+- Report saved: quantity 5 does not survive a normal brand redirect. Remove shopper quantity/checkout. Keep compare, closet, wishlist, size, price, brand link.
+- Closet rebuild: notes, brand filter, search, compare, brand-store links. Shopper checkout pages now explain purchase happens on the brand store.
+- Added closet actions on catalog cards and wishlist. Compare/PDP images use the API upload URL.

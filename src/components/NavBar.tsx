@@ -97,7 +97,7 @@ const NavBar: React.FC<NavBarProps> = ({ style }) => {
   );
   const navbarTextColor = useColorModeValue("gray.800", "white");
   const logoHeight = useBreakpointValue({ base: "32px", md: "40px" });
-  const isMobileView = useBreakpointValue({ base: true, md: false });
+  const isMobileView = useBreakpointValue({ base: true, lg: false });
   const buttonHoverBg = useColorModeValue("blackAlpha.50", "whiteAlpha.100");
   const capsuleBg = useColorModeValue("blackAlpha.50", "whiteAlpha.100");
   const menuListBg = useColorModeValue("white", "gray.800");
