@@ -2,9 +2,6 @@ import {
   Box,
   Heading,
   Text,
-  SimpleGrid,
-  LinkBox,
-  LinkOverlay,
   Button,
   HStack,
   useColorModeValue,
@@ -28,15 +25,10 @@ import {
   Input,
 } from "@chakra-ui/react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
-import { FormEvent, useEffect, useState } from "react";
-import axios from "axios";
-import { API_BASE } from "../config";
-import PieceImage from "./PieceImage";
+import { FormEvent, useState } from "react";
 import {
-  getRecentViews,
   getStyleProfile,
   saveStyleProfile,
-  styleQueryFromProfile,
   StyleProfile,
 } from "../intelligence/memory";
 import useUserStore from "../userStore";
@@ -46,12 +38,10 @@ const VIBES = ["Classic", "Modern", "Minimal", "Festive", "Street"];
 const COLORS = ["Black", "White", "Green", "Maroon", "Beige", "Navy"];
 
 const IntelligenceRail = () => {
-  const recent = getRecentViews();
   const profile = getStyleProfile();
-  const { user, isLoggedIn } = useUserStore();
+  const { user } = useUserStore();
   const uid = user.id || user._id;
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const [picks, setPicks] = useState<any[]>([]);
   const [occasions, setOccasions] = useState<string[]>(profile?.occasions || []);
   const [vibes, setVibes] = useState<string[]>(profile?.vibes || []);
   const [colors, setColors] = useState<string[]>(profile?.colors || []);
@@ -67,92 +57,9 @@ const IntelligenceRail = () => {
     if (q) navigate(`/shop?q=${encodeURIComponent(q)}`);
   };
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        if (isLoggedIn && uid) {
-          const params = profile
-            ? {
-                occasions: (profile.occasions || []).join(","),
-                vibes: (profile.vibes || []).join(","),
-                colors: (profile.colors || []).join(","),
-                budget: profile.budget,
-              }
-            : undefined;
-          const { data } = await axios.get(`${API_BASE}/intelligence/for-you/${uid}`, { params });
-          setPicks(data.products || []);
-          return;
-        }
-        if (profile) {
-          const { data } = await axios.post(`${API_BASE}/intelligence/smart-search`, {
-            query: styleQueryFromProfile(profile),
-            profile,
-          });
-          setPicks(data.products || []);
-        } else {
-          const { data } = await axios.get(`${API_BASE}/intelligence/trending`);
-          setPicks(data.products || []);
-        }
-      } catch {
-        /* offline / empty catalog */
-      }
-    };
-    load();
-  }, [isLoggedIn, uid, profile?.updatedAt]);
-
   const saveQuiz = () => {
     saveStyleProfile({ occasions, vibes, colors, budget });
     onClose();
-  };
-
-  const ProductStrip = ({
-    title,
-    subtitle,
-    items,
-  }: {
-    title: string;
-    subtitle: string;
-    items: any[];
-  }) => {
-    if (!items?.length) return null;
-    return (
-      <Box mb={8}>
-        <Heading size="md" mb={1}>
-          {title}
-        </Heading>
-        <Text fontSize="sm" color="gray.500" mb={4}>
-          {subtitle}
-        </Text>
-        <SimpleGrid columns={{ base: 2, md: 4, lg: 5 }} spacing={4}>
-          {items.slice(0, 5).map((p) => {
-            const id = p.id || p._id;
-            const img = p.image || p.images?.[0] || "";
-            return (
-              <LinkBox
-                key={id}
-                bg={cardBg}
-                borderRadius="xl"
-                overflow="hidden"
-                borderWidth="1px"
-                _hover={{ shadow: "md" }}
-              >
-                <PieceImage src={img} alt={p.title} title={p.title} h="140px" objectFit="cover" />
-                <Box p={3}>
-                  <LinkOverlay as={RouterLink} to={`/products/${p.slug || id}`} fontSize="sm" fontWeight="600" noOfLines={2}>
-                    {p.title}
-                  </LinkOverlay>
-                  {p.price != null && (
-                    <Text fontSize="sm" mt={1}>
-                      Rs. {Math.floor(p.price)}
-                    </Text>
-                  )}
-                </Box>
-              </LinkBox>
-            );
-          })}
-        </SimpleGrid>
-      </Box>
-    );
   };
 
   return (
@@ -161,7 +68,7 @@ const IntelligenceRail = () => {
         <Box>
           <Heading size="md">Style intelligence</Heading>
           <Text fontSize="sm" color="gray.500">
-            Inspired by AI stylist apps: taste profile, recent views, and for-you picks.
+            Quiz, ask, and a taste profile for the closet.
           </Text>
         </Box>
         <HStack>
@@ -177,7 +84,7 @@ const IntelligenceRail = () => {
         </HStack>
       </HStack>
 
-      <Box as="form" onSubmit={submitAsk} mb={6}>
+      <Box as="form" onSubmit={submitAsk} mb={profile ? 5 : 0}>
         <HStack>
           <Input
             value={ask}
@@ -194,7 +101,7 @@ const IntelligenceRail = () => {
       </Box>
 
       {profile && (
-        <Wrap mb={5}>
+        <Wrap>
           {[...profile.occasions, ...profile.vibes, ...profile.colors, profile.budget].map((t) => (
             <WrapItem key={t}>
               <Tag borderRadius="full" colorScheme="brand">
@@ -204,13 +111,6 @@ const IntelligenceRail = () => {
           ))}
         </Wrap>
       )}
-
-      <ProductStrip
-        title="For you"
-        subtitle={isLoggedIn ? "Learned from what you browse" : "From your style quiz / trending"}
-        items={picks}
-      />
-      <ProductStrip title="Recently viewed" subtitle="Pick up where you left off" items={recent} />
 
       <Modal isOpen={isOpen} onClose={onClose} size="lg">
         <ModalOverlay />

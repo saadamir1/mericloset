@@ -27,4 +27,8 @@
 - README pass 5: recommendation module wording. No install.
 - README pass 6: checked live Vercel + Heroku. Heroku `/health` and `/products` 404. No install.
 - Complete the look switched to `/intelligence/complete-the-look` first. Compared Ivory chikankari old vs new lists. No install.
-- Closet/wishlist wardrobe UI. Rewrote `uploads/seed/*.svg` with `node scripts/rewriteSeedArt.js` (no Mongo write). Shop 5174, API 3001. No commit.
+- Closet/wishlist wardrobe UI. Rewrote `uploads/seed/*.svg` with `node scripts/rewriteSeedArt.js` (no Mongo write). Shop 5174, API 3001. Committed FE `918774e`, BE `83ac6be`.
+- Home strip fix: For You / Recently viewed images 240px contain. Brand tiles + occasion doors. Bottom cards replace shipping copy. Browser: strip images 304x240; Khaadi tile → 5 products; Eid → Ask lawn results. No new install. Shop 5174, API 3001, ML 3010.
+- Home polish: colorful job/brand/occasion/type cards; For You rail 8 cards overflow auto; Footwear → 2 products; Khaadi after Footwear → 5 Khaadi products. No new install.
+- Home layout split: Start here slim row; brand circles; Dress for edit; type chips. Footwear chip → 2 products; Khaadi after Footwear → 5. No new install.
+- Push close: commit home slice, then push FE and BE master. Leave research_notes dumps and BE node_modules uncommitted.

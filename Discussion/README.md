@@ -20,3 +20,6 @@ Notes stay here. Do not delete earlier thoughts.
 - Complete the look now uses the new look list first. Old related-piece list is backup only.
 - Closet looked like a favourite list. Modern closet apps (Whering, Acloset, Indyx) use an image-first wardrobe grid, quiet chips, and small actions. Keep that. Skip outfit canvas and social feed.
 - Demo seed pictures were colour cards with the title printed on them. Some admin/checkout images used a shop URL and did not load. Shared image helper + garment tiles.
+- Home For You / Recently viewed pictures were half-cropped vs catalog. Keep two personal rows. Add brand tiles and occasion doors. Replace shipping promises with compare / closet / brand-store facts.
+- Home still felt like three catalog strips. Industry fashion homes use brand houses, occasion edits, and category mosaics. Keep those. Turn For You / Recently viewed into side rails. Color the icons.
+- Brand, Dress for, and Shop by type still looked like the same colored card row. Split the layouts: round brand marks, occasion edit, type chips. Start here became a slim action row.

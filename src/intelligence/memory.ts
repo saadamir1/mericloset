@@ -47,6 +47,7 @@ export function getStyleProfile(): StyleProfile | null {
 export function saveStyleProfile(profile: Omit<StyleProfile, "updatedAt">) {
   const full: StyleProfile = { ...profile, updatedAt: Date.now() };
   localStorage.setItem(STYLE_KEY, JSON.stringify(full));
+  window.dispatchEvent(new Event("mc-style-profile"));
   return full;
 }
 

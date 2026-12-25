@@ -19,3 +19,6 @@
 17. 2026-12-25 — README check: live Heroku API 404, write-review not review list, upload page not in admin nav.
 18. 2026-12-25 — Complete the look uses the new look list first. Old related-piece list is backup.
 19. 2026-12-25 — Closet and wishlist now use a wardrobe grid. Demo pictures are garment tiles, not title cards. Images load from the API on shop pages.
+20. 2026-12-25 — Home For You and Recently viewed show full garment pictures. Brand tiles and occasion doors sit under those rows. Bottom strip is compare / closet / brand store, not shipping.
+21. 2026-12-25 — Home uses colorful job, brand, occasion, and type cards. For You and Recently viewed are side rails. Bottom icons sit in colored wells.
+22. 2026-12-25 — Home sections no longer share one card grid. Start here is a slim action row. Brands are round marks. Dress for is an occasion edit. Types are chips.

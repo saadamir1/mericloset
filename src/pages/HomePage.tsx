@@ -22,6 +22,10 @@ import Scroller from "../components/Scroller";
 import FeedbackBanner from "../components/FeedbackBanner";
 import useUserStore from "../userStore";
 import IntelligenceRail from "../components/IntelligenceRail";
+import HomeDiscover from "../components/HomeDiscover";
+import HomeJobs from "../components/HomeJobs";
+import HomeCategories from "../components/HomeCategories";
+import HomePicks from "../components/HomePicks";
 import CompareButton from "../components/CompareButton";
 
 const HomePage = () => {
@@ -92,9 +96,13 @@ const HomePage = () => {
 
       <Box maxW="1600px" mx="auto" px={{ base: 3, md: 6 }} mt={6}>
         <IntelligenceRail />
+        <HomeJobs />
+        <HomeDiscover />
+        <HomeCategories />
+        <HomePicks />
       </Box>
 
-      <Box maxW="1600px" mx="auto" px={{ base: 3, md: 6 }}>
+      <Box id="catalog" scrollMarginTop="88px" maxW="1600px" mx="auto" px={{ base: 3, md: 6 }}>
         <Grid
           templateAreas={{
             base: '"main"',
