@@ -23,3 +23,4 @@
 21. 2026-12-25 — Home uses colorful job, brand, occasion, and type cards. For You and Recently viewed are side rails. Bottom icons sit in colored wells.
 22. 2026-12-25 — Home sections no longer share one card grid. Start here is a slim action row. Brands are round marks. Dress for is an occasion edit. Types are chips.
 23. 2026-12-25 — Catalog rows follow the live count. Sapphire stays one row of 4. Unfiltered page 1 shows 12 of 24. Left categories name the heading, drop empty chevrons, and can clear with All categories / All brands.
+24. 2026-12-25 — Admin and brand dashboards follow dark mode. Page, header, cards, table heads, and helper text stay readable. Light mode still uses the white cards.

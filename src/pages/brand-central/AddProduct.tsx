@@ -18,6 +18,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Product from "../../entities/Product";
 import userStore from "../../userStore";
 import { mediaUrl } from "../../config";
+import usePortalColors from "../../hooks/usePortalColors";
 const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 const availableSizes = ["S", "M", "L", "XL", "XXL"];
@@ -28,6 +29,7 @@ interface BrandOption {
 }
 
 const AddProduct: React.FC = () => {
+  const { pageBg, heading, text } = usePortalColors();
   const { user } = userStore();
   const [brandOptions, setBrandOptions] = useState<BrandOption[]>([]);
   const [selectedBrandId, setSelectedBrandId] = useState<string>("");
@@ -119,8 +121,8 @@ const AddProduct: React.FC = () => {
   };
 
   return (
-    <Box p={8} bg="gray.100" minHeight="100vh">
-      <Heading mb={4}>Add Product</Heading>
+    <Box p={8} bg={pageBg} color={text} minHeight="100vh">
+      <Heading mb={4} color={heading}>Add Product</Heading>
       <VStack spacing={4} align="stretch">
         <FormControl isRequired>
           <FormLabel>Title</FormLabel>

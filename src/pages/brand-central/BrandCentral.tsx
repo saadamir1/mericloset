@@ -3,8 +3,9 @@ import React, { useState, useEffect } from "react";
 import {
   Box, Button, Heading, SimpleGrid, Card, CardBody,
   Stat, StatLabel, StatNumber, Flex, Tooltip,
-  IconButton, HStack, Tabs, TabList, TabPanels, Tab, TabPanel, Text, Center
+  IconButton, HStack, Tabs, TabList,   TabPanels, Tab, TabPanel, Text, Center
 } from "@chakra-ui/react";
+import usePortalColors from "../../hooks/usePortalColors";
 import {
   RepeatIcon, SettingsIcon, AddIcon
 } from "@chakra-ui/icons";
@@ -33,6 +34,7 @@ interface BrandStats {
 }
 
 const BrandCentral: React.FC = () => {
+  const { pageBg, headerBg, cardBg, heading, text, muted, border } = usePortalColors();
   const { data, refetch } = useProducts();
   const { user } = userStore();
   const [brandStats, setBrandStats] = useState<BrandStats>({
@@ -63,10 +65,10 @@ const BrandCentral: React.FC = () => {
   }, [data, brandName]);
 
   return (
-    <Box bg="gray.50" minHeight="100vh">
-      <Box p={6} bg="white" boxShadow="sm">
+    <Box bg={pageBg} color={text} minHeight="100vh">
+      <Box p={6} bg={headerBg} borderBottom="1px solid" borderColor={border}>
         <HStack spacing={4} align="center">
-          <Heading size="lg">Brand Dashboard</Heading>
+          <Heading size="lg" color={heading}>Brand Dashboard</Heading>
           <Flex flex={1} />
           <HStack spacing={2}>
             <Tooltip label="Refresh Data">
@@ -80,10 +82,10 @@ const BrandCentral: React.FC = () => {
       </Box>
       <Box p={6}>
         <SimpleGrid columns={{ base: 1, md: 4 }} spacing={6} mb={6}>
-          <Card><CardBody><Stat><StatLabel>Total Products</StatLabel><StatNumber>{brandStats.totalProducts}</StatNumber></Stat></CardBody></Card>
-          <Card><CardBody><Stat><StatLabel color="green.500">Active</StatLabel><StatNumber>{brandStats.activeProducts}</StatNumber></Stat></CardBody></Card>
-          <Card><CardBody><Stat><StatLabel color="orange.500">Low Stock</StatLabel><StatNumber>{brandStats.lowStock}</StatNumber></Stat></CardBody></Card>
-          <Card><CardBody><Stat><StatLabel color="blue.500">Views</StatLabel><StatNumber>{brandStats.totalViews}</StatNumber></Stat></CardBody></Card>
+          <Card bg={cardBg} borderColor={border}><CardBody><Stat><StatLabel>Total Products</StatLabel><StatNumber>{brandStats.totalProducts}</StatNumber></Stat></CardBody></Card>
+          <Card bg={cardBg} borderColor={border}><CardBody><Stat><StatLabel color="green.500">Active</StatLabel><StatNumber>{brandStats.activeProducts}</StatNumber></Stat></CardBody></Card>
+          <Card bg={cardBg} borderColor={border}><CardBody><Stat><StatLabel color="orange.500">Low Stock</StatLabel><StatNumber>{brandStats.lowStock}</StatNumber></Stat></CardBody></Card>
+          <Card bg={cardBg} borderColor={border}><CardBody><Stat><StatLabel color="blue.500">Views</StatLabel><StatNumber>{brandStats.totalViews}</StatNumber></Stat></CardBody></Card>
         </SimpleGrid>
         <Tabs variant="enclosed" colorScheme="purple">
           <TabList>
@@ -94,7 +96,7 @@ const BrandCentral: React.FC = () => {
           <TabPanels>
             <TabPanel>
               <Center py={10} flexDirection="column">
-                <Text fontSize="lg" mb={4} textAlign="center">
+                <Text fontSize="lg" mb={4} textAlign="center" color={muted}>
                   Manage your product listings and keep your inventory updated.
                 </Text>
                 <Button
@@ -107,8 +109,8 @@ const BrandCentral: React.FC = () => {
                 </Button>
               </Center>
             </TabPanel>
-            <TabPanel><Card><CardBody><Heading size="md">Analytics</Heading></CardBody></Card></TabPanel>
-            <TabPanel><Card><CardBody><Heading size="md">Settings</Heading></CardBody></Card></TabPanel>
+            <TabPanel><Card bg={cardBg} borderColor={border}><CardBody><Heading size="md" color={heading}>Analytics</Heading></CardBody></Card></TabPanel>
+            <TabPanel><Card bg={cardBg} borderColor={border}><CardBody><Heading size="md" color={heading}>Settings</Heading></CardBody></Card></TabPanel>
           </TabPanels>
         </Tabs>
       </Box>

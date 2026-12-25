@@ -48,6 +48,7 @@ import {
   ModalCloseButton,
   useDisclosure
 } from "@chakra-ui/react";
+import usePortalColors from "../../hooks/usePortalColors";
 import {
   EditIcon,
   DeleteIcon,
@@ -69,6 +70,7 @@ import { mediaUrl } from "../../config";
 const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 const AdminCentral: React.FC = () => {
+  const { pageBg, headerBg, cardBg, heading, text, muted, theadBg, thColor, border, inputBg } = usePortalColors();
   const { data, fetchNextPage, hasNextPage, isLoading, isError } = useProducts();
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState<string>("asc");
@@ -339,10 +341,10 @@ const AdminCentral: React.FC = () => {
   };
 
   return (
-    <Box bg="gray.50" minHeight="100vh">
-      <Box p={6} bg="white" boxShadow="sm">
+    <Box bg={pageBg} color={text} minHeight="100vh">
+      <Box p={6} bg={headerBg} borderBottom="1px solid" borderColor={border}>
         <HStack spacing={4} align="center">
-          <Heading size="lg">Admin Dashboard</Heading>
+          <Heading size="lg" color={heading}>Admin Dashboard</Heading>
           <Flex flex={1} />
           <HStack spacing={2}>
             <Tooltip label="Refresh Data">
@@ -358,7 +360,7 @@ const AdminCentral: React.FC = () => {
             </Tooltip>
             <HStack spacing={2} ml={4}>
               <Avatar size="sm" name="Admin User" bg="teal.500" />
-              <Text fontWeight="medium">Admin User</Text>
+              <Text fontWeight="medium" color={heading}>Admin User</Text>
             </HStack>
           </HStack>
         </HStack>
@@ -366,7 +368,7 @@ const AdminCentral: React.FC = () => {
 
       <Box p={6}>
         <SimpleGrid columns={{ base: 1, md: 4 }} spacing={6} mb={6}>
-          <Card>
+          <Card bg={cardBg} borderColor={border}>
             <CardBody>
               <Stat>
                 <StatLabel>Total Products</StatLabel>
@@ -375,7 +377,7 @@ const AdminCentral: React.FC = () => {
               </Stat>
             </CardBody>
           </Card>
-          <Card>
+          <Card bg={cardBg} borderColor={border}>
             <CardBody>
               <Stat>
                 <StatLabel color="blue.500">Total Customers</StatLabel>
@@ -384,7 +386,7 @@ const AdminCentral: React.FC = () => {
               </Stat>
             </CardBody>
           </Card>
-          <Card>
+          <Card bg={cardBg} borderColor={border}>
             <CardBody>
               <Stat>
                 <StatLabel color="purple.500">Total Brands</StatLabel>
@@ -393,7 +395,7 @@ const AdminCentral: React.FC = () => {
               </Stat>
             </CardBody>
           </Card>
-          <Card>
+          <Card bg={cardBg} borderColor={border}>
             <CardBody>
               <Stat>
                 <StatLabel color="yellow.500">Pending Approval</StatLabel>
@@ -415,11 +417,11 @@ const AdminCentral: React.FC = () => {
           <TabPanels>
             {/* PRODUCTS TAB */}
             <TabPanel px={0}>
-              <Card>
+              <Card bg={cardBg} borderColor={border}>
                 <CardBody>
                   <VStack spacing={4} align="stretch">
                     <HStack justify="space-between">
-                      <Heading size="md">Product Inventory</Heading>
+                      <Heading size="md" color={heading}>Product Inventory</Heading>
                       <Button as={Link} to="/Admin/add-product" colorScheme="teal" size="sm">
                         Add New Product
                       </Button>
@@ -434,12 +436,16 @@ const AdminCentral: React.FC = () => {
                           placeholder="Search products..."
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
+                          bg={inputBg}
+                          borderColor={border}
                         />
                       </InputGroup>
                       <Select
                         value={filterStatus}
                         onChange={(e) => setFilterStatus(e.target.value)}
                         width={{ base: "full", md: "200px" }}
+                        bg={inputBg}
+                        borderColor={border}
                       >
                         <option value="all">All Status</option>
                         <option value="active">Active</option>
@@ -451,6 +457,8 @@ const AdminCentral: React.FC = () => {
                         value={sortOrder}
                         onChange={(e) => setSortOrder(e.target.value)}
                         width={{ base: "full", md: "200px" }}
+                        bg={inputBg}
+                        borderColor={border}
                       >
                         <option value="asc">Name (A-Z)</option>
                         <option value="desc">Name (Z-A)</option>
@@ -466,14 +474,14 @@ const AdminCentral: React.FC = () => {
                     ) : (
                       <Box overflowX="auto">
                         <Table variant="simple" colorScheme="gray">
-                          <Thead bg="gray.50">
+                          <Thead bg={theadBg}>
                             <Tr>
-                              <Th>Product</Th>
-                              <Th>Status</Th>
-                              <Th isNumeric>Price</Th>
-                              <Th isNumeric>Stock</Th>
-                              <Th>Last Updated</Th>
-                              <Th>Actions</Th>
+                              <Th color={thColor}>Product</Th>
+                              <Th color={thColor}>Status</Th>
+                              <Th color={thColor} isNumeric>Price</Th>
+                              <Th color={thColor} isNumeric>Stock</Th>
+                              <Th color={thColor}>Last Updated</Th>
+                              <Th color={thColor}>Actions</Th>
                             </Tr>
                           </Thead>
                           <Tbody>
@@ -490,8 +498,8 @@ const AdminCentral: React.FC = () => {
                                         size="sm"
                                       />
                                       <VStack align="start" spacing={0}>
-                                        <Text fontWeight="medium">{product.title}</Text>
-                                        <Text fontSize="xs" color="gray.500">
+                                        <Text fontWeight="medium" color={text}>{product.title}</Text>
+                                        <Text fontSize="xs" color={muted}>
                                           ID: {product.id.substring(0, 8)}...
                                         </Text>
                                       </VStack>
@@ -519,7 +527,7 @@ const AdminCentral: React.FC = () => {
                                      status === "out_of_stock" ? 0 : "Pending"}
                                   </Td>
                                   <Td>
-                                    <Text fontSize="sm" color="gray.600">
+                                    <Text fontSize="sm" color={muted}>
                                       <CalendarIcon mr={1} />
                                       {new Date().toLocaleDateString()}
                                     </Text>
@@ -579,11 +587,11 @@ const AdminCentral: React.FC = () => {
 
             {/* CUSTOMERS TAB */}
             <TabPanel px={0}>
-              <Card>
+              <Card bg={cardBg} borderColor={border}>
                 <CardBody>
                   <VStack spacing={4} align="stretch">
                     <HStack justify="space-between">
-                      <Heading size="md">Customer Management</Heading>
+                      <Heading size="md" color={heading}>Customer Management</Heading>
                     </HStack>
                     <Divider />
                     <Flex direction={{ base: "column", md: "row" }} gap={4}>
@@ -595,6 +603,8 @@ const AdminCentral: React.FC = () => {
                           placeholder="Search customers by username or email..."
                           value={userSearchTerm}
                           onChange={(e) => setUserSearchTerm(e.target.value)}
+                          bg={inputBg}
+                          borderColor={border}
                         />
                       </InputGroup>
                     </Flex>
@@ -604,13 +614,13 @@ const AdminCentral: React.FC = () => {
                     ) : (
                       <Box overflowX="auto">
                         <Table variant="simple" colorScheme="gray">
-                          <Thead bg="gray.50">
+                          <Thead bg={theadBg}>
                             <Tr>
-                              <Th>Username</Th>
-                              <Th>Email</Th>
-                              <Th>Profile Status</Th>
-                              <Th>Joined</Th>
-                              <Th>Actions</Th>
+                              <Th color={thColor}>Username</Th>
+                              <Th color={thColor}>Email</Th>
+                              <Th color={thColor}>Profile Status</Th>
+                              <Th color={thColor}>Joined</Th>
+                              <Th color={thColor}>Actions</Th>
                             </Tr>
                           </Thead>
                           <Tbody>
@@ -623,7 +633,7 @@ const AdminCentral: React.FC = () => {
                                       size="sm"
                                       bg="blue.500"
                                     />
-                                    <Text fontWeight="medium">{customer.username}</Text>
+                                    <Text fontWeight="medium" color={text}>{customer.username}</Text>
                                   </HStack>
                                 </Td>
                                 <Td>
@@ -643,7 +653,7 @@ const AdminCentral: React.FC = () => {
                                   </Badge>
                                 </Td>
                                 <Td>
-                                  <Text fontSize="sm" color="gray.600">
+                                  <Text fontSize="sm" color={muted}>
                                     {formatDate(customer.createdAt)}
                                   </Text>
                                 </Td>
@@ -678,11 +688,11 @@ const AdminCentral: React.FC = () => {
 
             {/* BRANDS TAB */}
             <TabPanel px={0}>
-              <Card>
+              <Card bg={cardBg} borderColor={border}>
                 <CardBody>
                   <VStack spacing={4} align="stretch">
                     <HStack justify="space-between">
-                      <Heading size="md">Brand Management</Heading>
+                      <Heading size="md" color={heading}>Brand Management</Heading>
                     </HStack>
                     <Divider />
                     <Flex direction={{ base: "column", md: "row" }} gap={4}>
@@ -694,6 +704,8 @@ const AdminCentral: React.FC = () => {
                           placeholder="Search brands by name, username or email..."
                           value={brandSearchTerm}
                           onChange={(e) => setBrandSearchTerm(e.target.value)}
+                          bg={inputBg}
+                          borderColor={border}
                         />
                       </InputGroup>
                     </Flex>
@@ -703,14 +715,14 @@ const AdminCentral: React.FC = () => {
                     ) : (
                       <Box overflowX="auto">
                         <Table variant="simple" colorScheme="gray">
-                          <Thead bg="gray.50">
+                          <Thead bg={theadBg}>
                             <Tr>
-                              <Th>Brand</Th>
-                              <Th>Username</Th>
-                              <Th>Email</Th>
-                              <Th>Website</Th>
-                              <Th>Joined</Th>
-                              <Th>Actions</Th>
+                              <Th color={thColor}>Brand</Th>
+                              <Th color={thColor}>Username</Th>
+                              <Th color={thColor}>Email</Th>
+                              <Th color={thColor}>Website</Th>
+                              <Th color={thColor}>Joined</Th>
+                              <Th color={thColor}>Actions</Th>
                             </Tr>
                           </Thead>
                           <Tbody>
@@ -725,10 +737,10 @@ const AdminCentral: React.FC = () => {
                                       bg="purple.500"
                                     />
                                     <VStack align="start" spacing={0}>
-                                      <Text fontWeight="medium">
+                                      <Text fontWeight="medium" color={text}>
                                         {brand.brandProfile?.name || "Unnamed Brand"}
                                       </Text>
-                                      <Text fontSize="xs" color="gray.500">
+                                      <Text fontSize="xs" color={muted}>
                                         {brand.brandProfile?.slug || "No slug"}
                                       </Text>
                                     </VStack>
@@ -744,11 +756,11 @@ const AdminCentral: React.FC = () => {
                                       </Text>
                                     </a>
                                   ) : (
-                                    <Text fontSize="sm" color="gray.500">Not available</Text>
+                                    <Text fontSize="sm" color={muted}>Not available</Text>
                                   )}
                                 </Td>
                                 <Td>
-                                  <Text fontSize="sm" color="gray.600">
+                                  <Text fontSize="sm" color={muted}>
                                     {formatDate(brand.createdAt)}
                                   </Text>
                                 </Td>
@@ -783,10 +795,10 @@ const AdminCentral: React.FC = () => {
 
             {/* REPORTS TAB */}
             <TabPanel>
-              <Card>
+              <Card bg={cardBg} borderColor={border}>
                 <CardBody>
-                  <Heading size="md" mb={4}>Reporting</Heading>
-                  <Text color="gray.500">Reporting interface would appear here.</Text>
+                  <Heading size="md" mb={4} color={heading}>Reporting</Heading>
+                  <Text color={muted}>Reporting interface would appear here.</Text>
                 </CardBody>
               </Card>
             </TabPanel>
@@ -797,7 +809,7 @@ const AdminCentral: React.FC = () => {
       {/* User/Brand Details Modal */}
       <Modal isOpen={isOpen} onClose={onClose} size="xl">
         <ModalOverlay />
-        <ModalContent>
+        <ModalContent bg={cardBg} color={text}>
           <ModalHeader>
             {selectedUser?.role === 'user' ? 'Customer Details' : 'Brand Details'}
           </ModalHeader>

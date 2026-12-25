@@ -24,3 +24,4 @@ Notes stay here. Do not delete earlier thoughts.
 - Home still felt like three catalog strips. Industry fashion homes use brand houses, occasion edits, and category mosaics. Keep those. Turn For You / Recently viewed into side rails. Color the icons.
 - Brand, Dress for, and Shop by type still looked like the same colored card row. Split the layouts: round brand marks, occasion edit, type chips. Start here became a slim action row.
 - Catalog one-row look was the Sapphire filter: that brand has 4 products. Unfiltered catalog is 12 of 24 on page 1. Left categories did filter, but the heading stayed Products and empty chevrons opened a blank panel. Heading, All categories, and All brands now work.
+- Admin and brand dashboards stayed light while Chakra text went dark. Titles were faint, table heads stayed white. Portal pages now use the same dark surfaces as the rest of the shop.

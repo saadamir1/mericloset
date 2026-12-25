@@ -19,6 +19,7 @@ import {
 } from "@chakra-ui/react";
 import userStore from "../../userStore";
 import { mediaUrl } from "../../config";
+import usePortalColors from "../../hooks/usePortalColors";
 const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 interface Brand {
@@ -36,6 +37,7 @@ interface Product {
 }
 
 const BrandProductPage: React.FC = () => {
+  const { pageBg, heading, text, muted, theadBg, thColor } = usePortalColors();
   const { user } = userStore();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -69,8 +71,8 @@ const BrandProductPage: React.FC = () => {
   }, [user]);
 
   return (
-    <Box p={6} bg="gray.50" minHeight="100vh">
-      <Heading mb={6}>My Products</Heading>
+    <Box p={6} bg={pageBg} color={text} minHeight="100vh">
+      <Heading mb={6} color={heading}>My Products</Heading>
       {loading ? (
         <HStack>
           <Spinner />
@@ -82,16 +84,16 @@ const BrandProductPage: React.FC = () => {
           {error}
         </Alert>
       ) : products.length === 0 ? (
-        <Text>No products added by your brand yet.</Text>
+        <Text color={muted}>No products added by your brand yet.</Text>
       ) : (
         <Box overflowX="auto">
           <Table variant="simple">
-            <Thead>
+            <Thead bg={theadBg}>
               <Tr>
-                <Th>Product</Th>
-                <Th>Description</Th>
-                <Th>Price</Th>
-                <Th>Brand</Th>
+                <Th color={thColor}>Product</Th>
+                <Th color={thColor}>Description</Th>
+                <Th color={thColor}>Price</Th>
+                <Th color={thColor}>Brand</Th>
               </Tr>
             </Thead>
             <Tbody>
@@ -109,8 +111,8 @@ const BrandProductPage: React.FC = () => {
                         name={product.title}
                       />
                       <VStack align="start" spacing={0}>
-                        <Text fontWeight="medium">{product.title}</Text>
-                        <Text fontSize="xs" color="gray.500">
+                        <Text fontWeight="medium" color={text}>{product.title}</Text>
+                        <Text fontSize="xs" color={muted}>
                           {product._id.slice(0, 8)}...
                         </Text>
                       </VStack>
