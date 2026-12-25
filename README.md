@@ -11,7 +11,7 @@ The theme is calm and wearable: teal brand colour, warm paper background, and a 
 Keep favourite pieces from many brands in one closet, so a shopper does not have to visit each store and forget the last one.
 
 - Compare price, colour, and details side by side.
-- Save pieces, add a note, and get AI help: Ask search, For You picks, similar pieces, and outfit ideas.
+- Save pieces, add a note, and get AI help from the recommendation module: For You picks, similar pieces, and outfit ideas.
 - Open the brand store when ready to buy. MeriCloset does not take the order.
 
 ## Theme
@@ -22,13 +22,14 @@ Everyday and occasion wear in one closet: lawn suits, festive kurtas, western st
 
 **Shop**
 - Home catalog with category, brand, sort, new arrivals, and add to closet
-- Product page with reviews, similar pieces, complete the look, and a brand-store link
+- Product page with reviews, similar pieces, complete the look, cheaper value picks, and a brand-store link
 - Compare looks, wishlist, and closet. No shopper checkout.
 
 **AI style help**
 - **Ask the closet** (`/shop`) — MiniLM meaning search plus keywords. Try `footwear for a shaadi`.
-- **For You** — trained ranker on your views, similar shoppers, and piece text. Short reason chips on each pick.
+- **Recommendation module / For You** (`/recommendations`) — personal picks from views, similar shoppers, piece text, and a trained ranker. A 30-second style quiz helps when there is no history yet. Short reason chips on each pick.
 - **Similar pieces** — nearest catalog matches on the product page
+- **Complete the look** and **cheaper value picks** — related pieces, and similar vibe at a lower price
 - **Outfit builder** — pick an occasion and a seed piece, then get a full look
 - **Closet** — save pieces from many brands, search, filter by brand, add a note, compare, then open the brand store
 - **Milo** — shop chat for product and style questions
@@ -67,7 +68,7 @@ Open [http://localhost:5173](http://localhost:5173).
 
 Demo shopper after backend seed: `nia@demo.mericloset.local` / `Demo123!`
 
-The live shop UI is on Vercel. Run the API locally for Ask and For You.
+The live shop UI is on Vercel. Run the API locally for Ask, For You, and the other recommendation jobs.
 
 ## Scripts
 

@@ -24,3 +24,4 @@
 - Browser: nia closet 4 pieces, note “Need 5 for Eid” saved, Khaadi filter, compare 3, PDP In closet + View on Khaadi, `/checkout` brand-store page, wishlist closet/compare/brand actions.
 - README pass 3: closet shop copy. No install. Shop still 5174.
 - README pass 4: AI-assisted closet wording. No install.
+- README pass 5: recommendation module wording. No install.

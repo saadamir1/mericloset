@@ -15,3 +15,4 @@
 13. 2026-12-25 — Catalog/wishlist can add to closet. Compare and product images load from the API. Nav uses the menu on mid-size screens.
 14. 2026-12-25 — READMEs match the closet shop: notes, brand-store links, closet-item API, no shopper checkout.
 15. 2026-12-25 — READMEs name the AI help: Ask, For You, similar pieces, outfits, Milo. Still a closet, not a plain browse app.
+16. 2026-12-25 — READMEs name the recommendation module: For You ranker, style quiz, similar pieces, look, value picks.

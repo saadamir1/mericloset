@@ -15,3 +15,4 @@ Notes stay here. Do not delete earlier thoughts.
 - Added closet actions on catalog cards and wishlist. Compare/PDP images use the API upload URL.
 - README pass 3: closet search, catalog add-to-closet, no shopper checkout, brand home links. API README lists closet-item routes and drops checkout.
 - README pass 4: say AI-assisted closet. Name Ask, For You, similar pieces, outfits, and Milo. Closet and compare stay the product.
+- README pass 5: name the recommendation module. For You page, style quiz, similar pieces, complete the look, cheaper value picks.
