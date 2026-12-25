@@ -26,3 +26,4 @@
 - README pass 4: AI-assisted closet wording. No install.
 - README pass 5: recommendation module wording. No install.
 - README pass 6: checked live Vercel + Heroku. Heroku `/health` and `/products` 404. No install.
+- Complete the look switched to `/intelligence/complete-the-look` first. Compared Ivory chikankari old vs new lists. No install.

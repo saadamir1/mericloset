@@ -134,12 +134,14 @@ const ProductDetailPage = () => {
     const fetchRecommendations = async () => {
       if (!product?.id) return;
       try {
-        const { data } = await axios.get(`${baseURL}/products/${product.id}/recommendations-hybrid`);
-        setRecommendedProducts(Array.isArray(data) ? data : data.products || []);
+        const { data } = await axios.get(`${API_BASE}/intelligence/complete-the-look/${product.id}`);
+        const look = Array.isArray(data) ? data : data.products || [];
+        if (!look.length) throw new Error("empty look");
+        setRecommendedProducts(look);
       } catch (error) {
         try {
-          const { data } = await axios.get(`${baseURL}/intelligence/complete-the-look/${product.id}`);
-          setRecommendedProducts(data.products || []);
+          const { data } = await axios.get(`${baseURL}/products/${product.id}/recommendations-hybrid`);
+          setRecommendedProducts(Array.isArray(data) ? data : data.products || []);
         } catch {
           console.error("Error fetching recommendations:", error);
         }
