@@ -32,3 +32,4 @@
 - Home polish: colorful job/brand/occasion/type cards; For You rail 8 cards overflow auto; Footwear → 2 products; Khaadi after Footwear → 5 Khaadi products. No new install.
 - Home layout split: Start here slim row; brand circles; Dress for edit; type chips. Footwear chip → 2 products; Khaadi after Footwear → 5. No new install.
 - Push close: commit home slice, then push FE and BE master. Leave research_notes dumps and BE node_modules uncommitted.
+- Catalog check: unfiltered Showing 1-12 of 24. Sapphire 4 of 4. Footwear 2 of 2. All categories / All brands restore 24. `npx tsc -p tsconfig.app.json --noEmit` exit 0. No new install. Shop 5174, API 3001, ML 3010. Push close: commit catalog filter slice, then push FE master. BE already on origin. Leave research_notes dumps and BE node_modules uncommitted.

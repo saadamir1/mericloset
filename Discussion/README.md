@@ -23,3 +23,4 @@ Notes stay here. Do not delete earlier thoughts.
 - Home For You / Recently viewed pictures were half-cropped vs catalog. Keep two personal rows. Add brand tiles and occasion doors. Replace shipping promises with compare / closet / brand-store facts.
 - Home still felt like three catalog strips. Industry fashion homes use brand houses, occasion edits, and category mosaics. Keep those. Turn For You / Recently viewed into side rails. Color the icons.
 - Brand, Dress for, and Shop by type still looked like the same colored card row. Split the layouts: round brand marks, occasion edit, type chips. Start here became a slim action row.
+- Catalog one-row look was the Sapphire filter: that brand has 4 products. Unfiltered catalog is 12 of 24 on page 1. Left categories did filter, but the heading stayed Products and empty chevrons opened a blank panel. Heading, All categories, and All brands now work.

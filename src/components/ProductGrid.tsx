@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { 
   Button, 
   SimpleGrid, 
@@ -17,6 +17,7 @@ import {
 } from "@chakra-ui/react";
 import { ChevronLeftIcon, ChevronRightIcon, ArrowLeftIcon, ArrowRightIcon } from "@chakra-ui/icons";
 import useProducts from "../hooks/useProducts";
+import useProductQueryStore from "../store";
 import Product from "../entities/Product";
 import ProductCard from "./ProductCard";
 import ProductCardContainer from "./ProductCardContainer";
@@ -25,6 +26,11 @@ import ProductCardSkeleton from "./ProductCardSkeleton";
 const ProductGrid = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(12);
+  const productQuery = useProductQueryStore((s) => s.productQuery);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [productQuery.categoryID, productQuery.brandID, productQuery.sortOrder, productQuery.searchText]);
   
   // Using the existing useProducts hook which returns an infinite query result
   const { 

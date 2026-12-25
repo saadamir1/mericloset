@@ -8,89 +8,81 @@ import {
   Box,
   Text,
   Spinner,
-  HStack,
+  Button,
   useColorModeValue,
 } from "@chakra-ui/react";
 import useCategories from "../hooks/useCategories";
 import useProductQueryStore from "../store";
 import Category from "../entities/Category";
-import { ChevronRightIcon } from "@chakra-ui/icons";
 
 const CategoryList = () => {
-  // All hooks must be at the top level
   const { data, isLoading, isError, error } = useCategories();
   const selectedCategoryID = useProductQueryStore((s) => s.productQuery.categoryID);
   const setSelectedCategoryID = useProductQueryStore((s) => s.setCategoryID);
+  const categories: Category[] = Array.isArray(data) ? data : (data as { results?: Category[] })?.results || [];
 
-  const accordionButtonBg = useColorModeValue("teal.100", "teal.700");
-  const accordionButtonHoverBg = useColorModeValue("teal.50", "teal.600");
-  const accordionButtonHoverColor = useColorModeValue("teal.600", "white");
-  const accordionPanelBg = useColorModeValue("white", "gray.800");
+  const selectedBg = useColorModeValue("teal.100", "teal.700");
+  const hoverBg = useColorModeValue("teal.50", "teal.600");
   const headingColor = useColorModeValue("black", "white");
   const containerBg = useColorModeValue("gray.50", "gray.800");
 
-  // Debug logs
-  console.log("Selected Category ID:", selectedCategoryID);
+  const chooseCategory = (id?: string) => {
+    setSelectedCategoryID(id || "");
+  };
 
-  const renderCategories = (categories: Category[]) => {
-    return categories.map((category: Category) => {
+  const renderCategories = (rows: Category[]) => {
+    return rows.map((category: Category) => {
       const hasSubcategories = Array.isArray(category.subcategories) && category.subcategories.length > 0;
+      const selected = category._id === selectedCategoryID;
+
+      if (!hasSubcategories) {
+        return (
+          <Button
+            key={category._id}
+            variant="ghost"
+            justifyContent="flex-start"
+            width="100%"
+            mb={1}
+            bg={selected ? selectedBg : "transparent"}
+            color={selected ? "teal.400" : "inherit"}
+            _hover={{ bg: hoverBg }}
+            onClick={() => chooseCategory(selected ? "" : category._id)}
+          >
+            <Text fontSize="lg" fontWeight="semibold">
+              {category.name}
+            </Text>
+          </Button>
+        );
+      }
 
       return (
         <AccordionItem key={category._id} border="none">
           <h2>
             <AccordionButton
-              _expanded={{ bg: accordionButtonBg, color: "teal.600" }}
-              onClick={() => {
-                console.log(`Category selected: ${category.name} (ID: ${category._id})`);
-                setSelectedCategoryID(category._id);
-              }}
-              _hover={{
-                bg: accordionButtonHoverBg,
-                color: accordionButtonHoverColor,
-              }}
+              _expanded={{ bg: selectedBg, color: "teal.600" }}
+              onClick={() => chooseCategory(category._id)}
+              _hover={{ bg: hoverBg }}
             >
               <Box flex="1" textAlign="left">
-                <HStack>
-                  <ChevronRightIcon />
-                  <Text
-                    fontSize="lg"
-                    fontWeight="semibold"
-                    color={category._id === selectedCategoryID ? "teal.500" : "inherit"}
-                  >
-                    {category.name}
-                  </Text>
-                </HStack>
+                <Text fontSize="lg" fontWeight="semibold" color={selected ? "teal.500" : "inherit"}>
+                  {category.name}
+                </Text>
               </Box>
               <AccordionIcon />
             </AccordionButton>
           </h2>
-          {hasSubcategories && (
-            <AccordionPanel pb={4} bg={accordionPanelBg}>
-              <Accordion allowMultiple>
-                {renderCategories(category.subcategories)}
-              </Accordion>
-            </AccordionPanel>
-          )}
+          <AccordionPanel pb={4}>
+            <Accordion allowMultiple>{renderCategories(category.subcategories)}</Accordion>
+          </AccordionPanel>
         </AccordionItem>
       );
     });
   };
 
-  // UI rendering
-  if (isLoading) {
-    console.log("Categories are loading...");
-    return <Spinner />;
-  }
+  if (isLoading) return <Spinner />;
 
   if (isError) {
-    console.error("Error fetching categories:", error);
     return <Text>Error: {error instanceof Error ? error.message : "Unknown error"}</Text>;
-  }
-
-  if (!Array.isArray(data)) {
-    console.error("Invalid data format:", data);
-    return <Text>Error: Invalid data format</Text>;
   }
 
   return (
@@ -98,9 +90,25 @@ const CategoryList = () => {
       <Heading textAlign="left" fontSize="2xl" marginBottom={3} color={headingColor}>
         Categories
       </Heading>
-      <Accordion allowMultiple>
-        {data.length > 0 ? renderCategories(data) : <Text>No categories available</Text>}
-      </Accordion>
+      <Button
+        variant="ghost"
+        justifyContent="flex-start"
+        width="100%"
+        mb={1}
+        bg={!selectedCategoryID ? selectedBg : "transparent"}
+        onClick={() => chooseCategory("")}
+      >
+        All categories
+      </Button>
+      {categories.length > 0 ? (
+        categories.some((category) => category.subcategories?.length) ? (
+          <Accordion allowMultiple>{renderCategories(categories)}</Accordion>
+        ) : (
+          renderCategories(categories)
+        )
+      ) : (
+        <Text>No categories available</Text>
+      )}
     </Box>
   );
 };

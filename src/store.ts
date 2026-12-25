@@ -22,12 +22,12 @@ const useProductQueryStore = create<ProductQueryStore>((set) => ({
 
   setCategoryID: (categoryID) =>
     set((store) => ({
-      productQuery: { ...store.productQuery, categoryID },
+      productQuery: { ...store.productQuery, categoryID: categoryID || undefined },
     })),
 
   setBrandID: (brandID) =>
     set((store) => ({
-      productQuery: { ...store.productQuery, brandID },
+      productQuery: { ...store.productQuery, brandID: brandID || undefined },
     })),
 
   setSortOrder: (sortOrder) =>

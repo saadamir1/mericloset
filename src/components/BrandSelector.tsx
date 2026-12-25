@@ -41,9 +41,10 @@ const BrandSelector = () => {
         {brandLabel}
       </MenuButton>
       <MenuList>
+        <MenuItem onClick={() => setSelectedBrand("")}>All brands</MenuItem>
         {brands.map((brand) => (
           <MenuItem
-            onClick={() => setSelectedBrand(brand.name)}  // Set the brand name when a brand is selected
+            onClick={() => setSelectedBrand(brand.name)}
             key={brand.id}
           >
             {brand.name}
