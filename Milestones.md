@@ -24,3 +24,11 @@
 22. 2026-12-25 — Home sections no longer share one card grid. Start here is a slim action row. Brands are round marks. Dress for is an occasion edit. Types are chips.
 23. 2026-12-25 — Catalog rows follow the live count. Sapphire stays one row of 4. Unfiltered page 1 shows 12 of 24. Left categories name the heading, drop empty chevrons, and can clear with All categories / All brands.
 24. 2026-12-25 — Admin and brand dashboards follow dark mode. Page, header, cards, table heads, and helper text stay readable. Light mode still uses the white cards.
+25. 2026-12-26 — Search stack stays MiniLM + BM25 after a retriever trial. Live catalog is 24. The resume 500+ scrape line is not in this repo.
+26. 2026-12-26 — Meaning-query retest: live search is weak when the words do not match the product text. Atlas is unreachable, so the old 500 count is not verified.
+27. 2026-12-26 — Bigger H&M text test kept MiniLM + BM25. Live shop stays on 24 products.
+28. 2026-12-26 — 50k H&M text test still kept MiniLM + BM25. Shop stays on 24 products.
+29. 2026-12-26 — Other 50k search combos tested in the backend. Live shop search not swapped.
+30. 2026-12-26 — Live 24 retest kept MiniLM + BM25 for keyword rank. Meaning queries still better with BGE-base + SPLADE.
+31. 2026-12-27 — Shop Ask search swapped to BGE-base + SPLADE. Meaning queries better. For You and similar stay MiniLM.
+32. 2026-12-27 — GitHub repo description now names BGE-base + SPLADE ask-search.

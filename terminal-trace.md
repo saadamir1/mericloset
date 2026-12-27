@@ -34,3 +34,19 @@
 - Push close: commit home slice, then push FE and BE master. Leave research_notes dumps and BE node_modules uncommitted.
 - Catalog check: unfiltered Showing 1-12 of 24. Sapphire 4 of 4. Footwear 2 of 2. All categories / All brands restore 24. `npx tsc -p tsconfig.app.json --noEmit` exit 0. No new install. Shop 5174, API 3001, ML 3010. Push close: commit catalog filter slice, then push FE master. BE already on origin. Leave research_notes dumps and BE node_modules uncommitted.
 - Admin/brand dark mode: `npx tsc -p tsconfig.app.json --noEmit` exit 0. Browser: `/admin` and `/brand` dark then light. Header `rgb(38,41,48)` dark / white light. Heading light on dark. Table head `rgb(60,63,71)`. No new install. Shop 5174, API 3001, ML 3010 still 200. Not committed.
+
+## 2026-12-26
+
+- Catalog count: live API 24. No scrape script in FE. Resume 500+ not in this repo. Search trial ran in the backend. Shop 5174, API 3001, ML 3010 still 200.
+- Meaning retest ran in the backend. Live `bridal feet` put Gold khussa 4th. Shop 5174, API 3001, ML 3010 still 200.
+- H&M sample test ran in the backend. Live shop still 24 products. Shop 5174, API 3001, ML 3010 still 200.
+- Shop, API, and ML were down and were restarted. 50k H&M test ran in the backend. Shop 5174, API 3001, ML 3010 still 200.
+- Overnight backend combo search finished. Live shop still 24. Shop 5174, API 3001, ML 3010 still 200.
+- Live 24 winner retest ran in the backend. Shop search unchanged. Shop 5174 still 200.
+
+## 2026-12-27
+
+- Shop, API, ML, Mongo were down and were restarted. Ask search now BGE-base + SPLADE.
+- Browser: `/shop?q=bridal feet` → Gold khussa pair first. Hint `footwear for a shaadi` → Gold khussa pair first.
+- Shop 5174, API 3001, ML 3010, Mongo 27017 up. Innovo 5173 / 3000 left running. Not committed.
+- GitHub description updated with `gh repo edit` as saadamir1. No code push.

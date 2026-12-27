@@ -97,7 +97,7 @@ const OutfitBuilderPage = () => {
           <Box bg={cardBg} p={4} borderRadius="xl" borderWidth="1px">
             <HStack mb={2} flexWrap="wrap" gap={2}>
               <Badge colorScheme="brand">
-                {String(result.algorithm || "").includes("minilm")
+                {/minilm|bge|splade/.test(String(result.algorithm || ""))
                   ? "Meaning match"
                   : "Style match"}
               </Badge>

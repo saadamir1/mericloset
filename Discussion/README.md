@@ -25,3 +25,18 @@ Notes stay here. Do not delete earlier thoughts.
 - Brand, Dress for, and Shop by type still looked like the same colored card row. Split the layouts: round brand marks, occasion edit, type chips. Start here became a slim action row.
 - Catalog one-row look was the Sapphire filter: that brand has 4 products. Unfiltered catalog is 12 of 24 on page 1. Left categories did filter, but the heading stayed Products and empty chevrons opened a blank panel. Heading, All categories, and All brands now work.
 - Admin and brand dashboards stayed light while Chakra text went dark. Titles were faint, table heads stayed white. Portal pages now use the same dark surfaces as the rest of the shop.
+
+## 26 Dec 2026
+
+- Search trial kept MiniLM + BM25. Other retrievers did not score better on this catalog.
+- Live product count is 24. Resume 500+ scrape is not in the MeriCloset repos.
+- Meaning-query retest: live search misses when the query words are not in the product text. Atlas is down, so 500 is not verified.
+- H&M 2,000-item test kept MiniLM + BM25. That test is for us, not a resume bullet.
+- 50k H&M test still kept MiniLM + BM25. Live shop stays on 24.
+- Other 50k combos: BGE-base + SPLADE won keyword on that test. Live shop search not swapped.
+- Live 24 retest: old pair still best on keyword rank. BGE-base + SPLADE better on meaning queries. Shop search not swapped.
+
+## 27 Dec 2026
+
+- Shop Ask search now uses BGE-base + SPLADE. Meaning queries improved. For You and similar stay MiniLM.
+- GitHub repo description updated from MiniLM ask-search to BGE-base + SPLADE.
