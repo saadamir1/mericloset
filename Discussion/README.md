@@ -47,3 +47,4 @@ Notes stay here. Do not delete earlier thoughts.
 - Billing page now has piece cards, order summary, live featured, and paid receipts. Stripe Checkout uses MeriCloset name and teal pay button.
 - Success page was still the old thin card. It now matches Billing: receipt, piece, amount, featured until.
 - Product cards were sliding under the sidebar. Sidebar is 240px; layout offset was 200px. Brand and admin offset is now 240px.
+- Dark mode toggle lived only on shop screens. Brand and admin sidebars now have the same moon/sun switch.

@@ -37,3 +37,4 @@
 35. 2026-12-27 — Brand Stripe billing for a 7-day Featured listing. Shopper checkout stays off. Organic search stays unpaid.
 36. 2026-12-27 — Brand Billing page restyled: piece picker, order summary, receipts. Stripe Checkout branded MeriCloset.
 37. 2026-12-27 — Billing success page restyled as a receipt. Brand and admin content now clear the 240px sidebar.
+38. 2026-12-27 — Brand and admin sidebars have the same dark mode toggle as the shop.

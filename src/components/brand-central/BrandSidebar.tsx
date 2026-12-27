@@ -22,6 +22,7 @@ import {
 } from 'react-icons/fi';
 import logo from './../../assets/logo.webp';
 import useUserStore from './../../userStore';
+import ColorModeSwitch from '../ColorModeSwitch';
 
 const BrandSidebar: React.FC = () => {
   const navigate = useNavigate();
@@ -129,8 +130,15 @@ const BrandSidebar: React.FC = () => {
         </VStack>
       </Box>
 
-      {/* Logout Button fixed at bottom */}
+      {/* Theme + logout fixed at bottom */}
       <Box position="absolute" bottom={6} width="100%" px={4}>
+        <Flex justify="center" mb={3}>
+          <Tooltip label="Toggle dark mode" placement="right">
+            <Box>
+              <ColorModeSwitch />
+            </Box>
+          </Tooltip>
+        </Flex>
         <Tooltip label="Logout" placement="right">
           <Button
             width="100%"
