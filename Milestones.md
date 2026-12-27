@@ -39,3 +39,5 @@
 37. 2026-12-27 — Billing success page restyled as a receipt. Brand and admin content now clear the 240px sidebar.
 38. 2026-12-27 — Brand and admin sidebars have the same dark mode toggle as the shop.
 39. 2026-12-27 — Portal dark mode is a labeled sidebar row above Logout, not a floating moon.
+40. 2026-12-27 — Shop README now names Stripe Checkout and the Featured listing webhook.
+41. 2026-12-27 — README Stripe/webhook copy trimmed to match other feature lines.

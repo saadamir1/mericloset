@@ -37,7 +37,7 @@ Everyday and occasion wear in one closet: lawn suits, festive kurtas, western st
 
 **Portals**
 - Shopper login, profile, closet, and wishlist
-- Brand portal: products, uploads, analytics, and Stripe billing for a 7-day Featured listing
+- Brand portal: products, uploads, analytics, and Stripe Checkout for a 7-day Featured listing
 - Admin portal: brands, users, and products. Catalog sheet upload lives at `/upload-products`.
 
 ## Stack

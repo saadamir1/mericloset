@@ -56,3 +56,5 @@
 - Billing layout: BrandLayout and AdminLayout marginLeft 200 → 240. Success page restyled as receipt. Browser: billing cards clear sidebar; paid success shows Mint lawn dupatta set Rs. 4,999; admin content starts at 260px. `npx tsc -p tsconfig.app.json --noEmit` exit 0. 5174/3001/3010 left up.
 - Portal dark mode: moon/sun toggle on brand and admin sidebars. Browser: admin dark readable; brand dashboard and billing dark then light. `npx tsc -p tsconfig.app.json --noEmit` exit 0. Shop 5174 left up.
 - Portal theme row restyle: labeled Dark mode / Light mode above Logout. Browser: brand billing light+dark; admin dashboard dark+light. `npx tsc -p tsconfig.app.json --noEmit` exit 0. 5174 left up.
+- README: shop now names Stripe Checkout and the pay webhook.
+- README trim: shop webhook essay removed. Featured stays one short Stripe Checkout line.

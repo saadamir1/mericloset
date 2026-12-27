@@ -49,3 +49,5 @@ Notes stay here. Do not delete earlier thoughts.
 - Product cards were sliding under the sidebar. Sidebar is 240px; layout offset was 200px. Brand and admin offset is now 240px.
 - Dark mode toggle lived only on shop screens. Brand and admin sidebars now have the same moon/sun switch.
 - The first portal toggle was a lone moon above Logout. It is now a labeled Dark mode / Light mode row, same style as the other sidebar items.
+- Shop README now names Stripe Checkout and the pay webhook. API README already had the webhook path.
+- Stripe and webhook stay short in the READMEs. Ask, For You, and closet keep the longer lines. Webhook detail lives on the API billing table, not as a shop essay.
