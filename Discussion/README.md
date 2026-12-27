@@ -42,3 +42,8 @@ Notes stay here. Do not delete earlier thoughts.
 - GitHub repo description updated from MiniLM ask-search to BGE-base + SPLADE.
 - Saad asked if Roman Urdu swap can be dynamic. Shop still depends on the backend short list. No live change.
 - Shop Ask now gets Roman Urdu translation from the API. `dulhan ke joote` shows Gold khussa pair first. English `footwear for a shaadi` still works.
+- Stripe belongs on the brand side, not shopper checkout. Brands pay to feature a piece. Organic Ask, For You, and compare stay unpaid.
+- Built brand Billing: Stripe test Checkout, confirm, webhook route, Featured row on home. Test pay featured Blush formal straight pants.
+- Billing page now has piece cards, order summary, live featured, and paid receipts. Stripe Checkout uses MeriCloset name and teal pay button.
+- Success page was still the old thin card. It now matches Billing: receipt, piece, amount, featured until.
+- Product cards were sliding under the sidebar. Sidebar is 240px; layout offset was 200px. Brand and admin offset is now 240px.

@@ -27,6 +27,7 @@ import {
 import { useParams, useNavigate } from "react-router-dom";
 import { FaRulerCombined, FaHeart, FaArchive, FaBalanceScale, FaExternalLinkAlt } from "react-icons/fa";
 import { brandStoreLabel, brandStoreUrl } from "../lib/brandStores";
+import { isFeatured } from "../lib/featured";
 import useComparisonStore from "../comparisonStore";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
@@ -268,6 +269,11 @@ const ProductDetailPage = () => {
         </Box>
         <Box>
           <Heading size="lg">{product.title}</Heading>
+          {isFeatured(product) && (
+            <Badge colorScheme="orange" mt={3} borderRadius="full" px={3} py={1}>
+              Featured
+            </Badge>
+          )}
           {aiExplain?.styleScore != null && (
             <HStack mt={3} spacing={3} align="start">
               <Badge colorScheme="brand" fontSize="0.85rem" borderRadius="full" px={3} py={1}>

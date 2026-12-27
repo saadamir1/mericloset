@@ -12,7 +12,7 @@ const AdminLayout = () => {
       <Box
         flex="1"
         padding={5}
-        marginLeft="200px"
+        marginLeft="240px"
         overflowY="auto"
         height="100vh"
         bg={pageBg}

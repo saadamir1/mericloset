@@ -26,6 +26,7 @@ import HomeDiscover from "../components/HomeDiscover";
 import HomeJobs from "../components/HomeJobs";
 import HomeCategories from "../components/HomeCategories";
 import HomePicks from "../components/HomePicks";
+import HomeFeatured from "../components/HomeFeatured";
 import CompareButton from "../components/CompareButton";
 
 const HomePage = () => {
@@ -96,6 +97,7 @@ const HomePage = () => {
 
       <Box maxW="1600px" mx="auto" px={{ base: 3, md: 6 }} mt={6}>
         <IntelligenceRail />
+        <HomeFeatured />
         <HomeJobs />
         <HomeDiscover />
         <HomeCategories />

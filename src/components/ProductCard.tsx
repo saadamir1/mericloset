@@ -20,6 +20,7 @@ import userStore from "../userStore";
 import useComparisonStore from "../comparisonStore";
 import { API_BASE, mediaUrl } from "../config";
 import PieceImage from "./PieceImage";
+import { isFeatured } from "../lib/featured";
 
 interface Props {
   product: Product;
@@ -203,9 +204,16 @@ const ProductCard = ({ product }: Props) => {
         />
       </Box>
       <CardBody pt={4}>
-        <Badge colorScheme="brand" mb={2} borderRadius="full" px={2}>
-          {product.stockStatus || "In stock"}
-        </Badge>
+        <HStack mb={2} spacing={2}>
+          {isFeatured(product) && (
+            <Badge colorScheme="orange" borderRadius="full" px={2}>
+              Featured
+            </Badge>
+          )}
+          <Badge colorScheme="brand" borderRadius="full" px={2}>
+            {product.stockStatus || "In stock"}
+          </Badge>
+        </HStack>
         <Heading fontSize="md" textAlign="left" noOfLines={2} color={textColor} minH="2.6em">
           <Link to={`/products/${product.id}`}>{product.title}</Link>
         </Heading>

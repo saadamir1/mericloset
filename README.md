@@ -24,6 +24,7 @@ Everyday and occasion wear in one closet: lawn suits, festive kurtas, western st
 - Home catalog with category, brand, sort, new arrivals, and add to closet
 - Product page with a write-review form, similar pieces, complete the look, cheaper value picks, and a brand-store link
 - Compare looks, wishlist, and closet. No shopper checkout.
+- Home **Featured** row shows paid brand slots. Ask, For You, and compare stay unpaid.
 
 **AI style help**
 - **Ask the closet** (`/shop`) — BGE-base meaning search plus SPLADE keywords. Roman Urdu asks are translated, then searched. Try `footwear for a shaadi` or `dulhan ke joote`.
@@ -36,12 +37,12 @@ Everyday and occasion wear in one closet: lawn suits, festive kurtas, western st
 
 **Portals**
 - Shopper login, profile, closet, and wishlist
-- Brand portal: products, uploads, analytics
+- Brand portal: products, uploads, analytics, and Stripe billing for a 7-day Featured listing
 - Admin portal: brands, users, and products. Catalog sheet upload lives at `/upload-products`.
 
 ## Stack
 
-React 18 · TypeScript · Vite · Chakra UI · Zustand · TanStack Query · React Router
+React 18 · TypeScript · Vite · Chakra UI · Zustand · TanStack Query · React Router · Stripe Checkout
 
 ## Run locally
 
@@ -66,7 +67,8 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173).
 
-Demo shopper after backend seed: `nia@demo.mericloset.local` / `Demo123!`
+Demo shopper after backend seed: `nia@demo.mericloset.local` / `Demo123!`  
+Demo brand: `khaadi@demo.mericloset.local` / `Demo123!` — login as seller, then open Billing.
 
 The live shop UI is on Vercel. The hosted API it still points to is not answering, so run the API locally for the catalog, closet, Ask, and For You.
 
@@ -83,9 +85,10 @@ The live shop UI is on Vercel. The hosted API it still points to is not answerin
 ## Limits
 
 - Search reads product text. Demo photos are colour cards, so there is no visual image search.
-- The catalog is a 24-item demo set. Brand links open the official store home, because demo pieces have no product-page URL.
+- Brand links open the official store home, because these pieces have no product-page URL.
 - Newsletter signup stays on this device.
 - Compare holds up to 3 pieces.
+- Brand Featured listing uses Stripe test Checkout. Shoppers still buy on the brand store.
 
 ## About
 

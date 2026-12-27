@@ -17,7 +17,8 @@ import {
   FiEdit, 
   FiLogOut, 
   FiPackage, 
-  FiBarChart
+  FiBarChart,
+  FiCreditCard
 } from 'react-icons/fi';
 import logo from './../../assets/logo.webp';
 import useUserStore from './../../userStore';
@@ -83,6 +84,13 @@ const BrandSidebar: React.FC = () => {
             label="Analytics" 
             to="/brand/analytics" 
             isActive={isActive('/brand/analytics')}
+          />
+
+          <NavItem 
+            icon={FiCreditCard} 
+            label="Billing" 
+            to="/brand/billing" 
+            isActive={location.pathname.startsWith('/brand/billing')}
           />
           
           <Divider my={4} borderColor="whiteAlpha.200" />

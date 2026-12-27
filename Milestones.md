@@ -34,3 +34,6 @@
 32. 2026-12-27 — GitHub repo description now names BGE-base + SPLADE ask-search.
 33. 2026-12-27 — Roman Urdu swap still hardcoded on the API. Dynamic path not built.
 34. 2026-12-27 — Shop Ask can take Roman Urdu. Backend translates, then searches. English Ask stays the same.
+35. 2026-12-27 — Brand Stripe billing for a 7-day Featured listing. Shopper checkout stays off. Organic search stays unpaid.
+36. 2026-12-27 — Brand Billing page restyled: piece picker, order summary, receipts. Stripe Checkout branded MeriCloset.
+37. 2026-12-27 — Billing success page restyled as a receipt. Brand and admin content now clear the 240px sidebar.

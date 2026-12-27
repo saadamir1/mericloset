@@ -51,3 +51,6 @@
 - Shop 5174, API 3001, ML 3010, Mongo 27017 up. Innovo 5173 / 3000 left running. Not committed.
 - GitHub description updated with `gh repo edit` as saadamir1. No code push.
 - Roman Urdu Ask: backend translates then searches. Browser `/shop?q=dulhan ke joote` → Gold khussa pair first. `/shop?q=daftar ke joote` → Tan leather loafers 4th. English shaadi still Gold khussa first. Servers left up. Not committed.
+- Brand billing: restarted API 3001. Brand login `khaadi@demo.mericloset.local`. Stripe test Checkout PKR 4999. Success featured Blush formal straight pants. Home Featured row showed it. Shop 5174, API 3001, ML 3010 left up. Not committed.
+- Billing polish: restarted API 3001. Browser `/brand/billing` piece cards + summary. Pay opened Stripe Checkout as MeriCloset, PKR 4999, teal Pay. Back showed canceled banner. Success receipt confirmed Mint lawn dupatta set. Dark and light checked. 5174/3001/3010 left up. Not committed.
+- Billing layout: BrandLayout and AdminLayout marginLeft 200 → 240. Success page restyled as receipt. Browser: billing cards clear sidebar; paid success shows Mint lawn dupatta set Rs. 4,999; admin content starts at 260px. `npx tsc -p tsconfig.app.json --noEmit` exit 0. 5174/3001/3010 left up.

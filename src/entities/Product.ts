@@ -12,4 +12,5 @@ export default interface Product {
   category?: string; 
   tags?: string[]; // Used in content-based filtering
   popularityIndex?: number; // Useful for collaborative filtering
+  featuredUntil?: string | null;
 }
