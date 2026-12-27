@@ -38,3 +38,4 @@
 36. 2026-12-27 — Brand Billing page restyled: piece picker, order summary, receipts. Stripe Checkout branded MeriCloset.
 37. 2026-12-27 — Billing success page restyled as a receipt. Brand and admin content now clear the 240px sidebar.
 38. 2026-12-27 — Brand and admin sidebars have the same dark mode toggle as the shop.
+39. 2026-12-27 — Portal dark mode is a labeled sidebar row above Logout, not a floating moon.

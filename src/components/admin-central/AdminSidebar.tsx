@@ -1,10 +1,10 @@
 import React from 'react';
-import { Box, VStack, Button, Image, Divider, Text, Flex, Icon, Tooltip } from '@chakra-ui/react';
+import { Box, VStack, Button, Image, Divider, Text, Flex, Icon } from '@chakra-ui/react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { FiHome, FiUser, FiLogOut, FiSettings } from 'react-icons/fi';
 import logo from './../../assets/logo.webp';
 import useUserStore from '../../userStore';
-import ColorModeSwitch from '../ColorModeSwitch';
+import PortalSidebarThemeToggle from '../PortalSidebarThemeToggle';
 
 const AdminSidebar: React.FC = () => {
   const navigate = useNavigate();
@@ -70,28 +70,26 @@ const AdminSidebar: React.FC = () => {
       </VStack>
       
       {/* Theme + logout at bottom */}
-      <Box position="absolute" bottom={6} width="100%" px={4}>
-        <Flex justify="center" mb={3}>
-          <Tooltip label="Toggle dark mode" placement="right">
-            <Box>
-              <ColorModeSwitch />
-            </Box>
-          </Tooltip>
-        </Flex>
-        <Button
-          width="100%"
-          py={6}
-          display="flex"
-          justifyContent="flex-start"
-          alignItems="center"
-          variant="outline"
-          colorScheme="red"
-          borderRadius="md"
-          onClick={handleLogout}
-          leftIcon={<Icon as={FiLogOut} mr={2} />}
-        >
-          Logout
-        </Button>
+      <Box position="absolute" bottom={6} width="100%">
+        <Box mb={2}>
+          <PortalSidebarThemeToggle variant="admin" />
+        </Box>
+        <Box px={4}>
+          <Button
+            width="100%"
+            py={6}
+            display="flex"
+            justifyContent="flex-start"
+            alignItems="center"
+            variant="outline"
+            colorScheme="red"
+            borderRadius="md"
+            onClick={handleLogout}
+            leftIcon={<Icon as={FiLogOut} mr={2} />}
+          >
+            Logout
+          </Button>
+        </Box>
       </Box>
     </Box>
   );

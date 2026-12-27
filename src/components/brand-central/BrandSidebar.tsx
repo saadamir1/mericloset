@@ -22,7 +22,7 @@ import {
 } from 'react-icons/fi';
 import logo from './../../assets/logo.webp';
 import useUserStore from './../../userStore';
-import ColorModeSwitch from '../ColorModeSwitch';
+import PortalSidebarThemeToggle from '../PortalSidebarThemeToggle';
 
 const BrandSidebar: React.FC = () => {
   const navigate = useNavigate();
@@ -132,13 +132,9 @@ const BrandSidebar: React.FC = () => {
 
       {/* Theme + logout fixed at bottom */}
       <Box position="absolute" bottom={6} width="100%" px={4}>
-        <Flex justify="center" mb={3}>
-          <Tooltip label="Toggle dark mode" placement="right">
-            <Box>
-              <ColorModeSwitch />
-            </Box>
-          </Tooltip>
-        </Flex>
+        <Box mb={2}>
+          <PortalSidebarThemeToggle variant="brand" />
+        </Box>
         <Tooltip label="Logout" placement="right">
           <Button
             width="100%"
