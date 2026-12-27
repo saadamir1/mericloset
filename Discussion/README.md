@@ -40,3 +40,5 @@ Notes stay here. Do not delete earlier thoughts.
 
 - Shop Ask search now uses BGE-base + SPLADE. Meaning queries improved. For You and similar stay MiniLM.
 - GitHub repo description updated from MiniLM ask-search to BGE-base + SPLADE.
+- Saad asked if Roman Urdu swap can be dynamic. Shop still depends on the backend short list. No live change.
+- Shop Ask now gets Roman Urdu translation from the API. `dulhan ke joote` shows Gold khussa pair first. English `footwear for a shaadi` still works.

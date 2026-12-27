@@ -26,7 +26,7 @@ Everyday and occasion wear in one closet: lawn suits, festive kurtas, western st
 - Compare looks, wishlist, and closet. No shopper checkout.
 
 **AI style help**
-- **Ask the closet** (`/shop`) — BGE-base meaning search plus SPLADE keywords. Try `footwear for a shaadi`.
+- **Ask the closet** (`/shop`) — BGE-base meaning search plus SPLADE keywords. Roman Urdu asks are translated, then searched. Try `footwear for a shaadi` or `dulhan ke joote`.
 - **Recommendation module / For You** (`/recommendations`) — personal picks from views, similar shoppers, piece text, and a trained ranker. A 30-second style quiz helps when there is no history yet. Short reason chips on each pick.
 - **Similar pieces** — nearest catalog matches on the product page
 - **Complete the look** and **cheaper value picks** — related pieces, and similar vibe at a lower price

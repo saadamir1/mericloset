@@ -50,3 +50,4 @@
 - Browser: `/shop?q=bridal feet` → Gold khussa pair first. Hint `footwear for a shaadi` → Gold khussa pair first.
 - Shop 5174, API 3001, ML 3010, Mongo 27017 up. Innovo 5173 / 3000 left running. Not committed.
 - GitHub description updated with `gh repo edit` as saadamir1. No code push.
+- Roman Urdu Ask: backend translates then searches. Browser `/shop?q=dulhan ke joote` → Gold khussa pair first. `/shop?q=daftar ke joote` → Tan leather loafers 4th. English shaadi still Gold khussa first. Servers left up. Not committed.

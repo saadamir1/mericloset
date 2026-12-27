@@ -32,3 +32,5 @@
 30. 2026-12-26 — Live 24 retest kept MiniLM + BM25 for keyword rank. Meaning queries still better with BGE-base + SPLADE.
 31. 2026-12-27 — Shop Ask search swapped to BGE-base + SPLADE. Meaning queries better. For You and similar stay MiniLM.
 32. 2026-12-27 — GitHub repo description now names BGE-base + SPLADE ask-search.
+33. 2026-12-27 — Roman Urdu swap still hardcoded on the API. Dynamic path not built.
+34. 2026-12-27 — Shop Ask can take Roman Urdu. Backend translates, then searches. English Ask stays the same.
